@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  HANDBOOK TEMPLATE — 复制/剪切本文件到新手册目录后使用
+  =====================================================================
+  使用步骤：
+  1. 搜索 "{{" 替换所有占位文字；搜索 "TODO" 按提示填写内容。
+  2. 把新手册的 logo.png 放在同目录（或改 src 路径）。
+  3. 若要沿用图标，把 favicon.ico / apple-touch-icon.png / icon-192.png /
+     icon-512.png / site.webmanifest 一并复制过去，并修改 site.webmanifest
+     中的 name / short_name / start_url / theme_color。
+  4. 双语站点：复制本文件为 index.html（默认语言）与 zh.html（另一语言），
+     修改 <html lang>、<title>、hreflang 和语言切换链接。
+  5. 联系弹窗：把 data-email 与 mailto 链接改成收件邮箱；不需要可删除
+     .contact-fab、.contact-modal 整段及末尾的脚本与对应 CSS。
+  =====================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{HANDBOOK TITLE}} — Handbook</title>
+<!-- TODO: 双语站点时设置 hreflang；单语站点可删除下面三行 -->
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-CN" href="zh.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<!-- TODO: 复制图标资源到新目录，或删掉以下 5 行 -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1d232b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
+h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+.contact-link{cursor:pointer}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<!-- TODO: 目录侧栏 —— logo 放在语言切换与目录标题上方；logo.png 替换为新手册标志 -->
+<nav class="toc" aria-label="Contents">
+<img class="site-logo" src="logo.png" alt="{{HANDBOOK NAME}} logo">
+<div class="lang-switch" role="group" aria-label="Language"><a class="active" href="index.html" lang="en" aria-current="page">EN</a><a href="zh.html" lang="zh-CN">中文</a></div><b>Contents</b>
+<ol>
+<!-- TODO: 目录项 href 必须与下方每个 <section id="..."> 对应；子章节用嵌套 <ol> -->
+<li><a href="#s1">{{Overview}}</a></li>
+<li><a href="#s2">{{Core concepts}}</a>
+ <ol><li><a href="#s2a">{{Subtopic A}}</a></li><li><a href="#s2b">{{Subtopic B}}</a></li></ol></li>
+<li><a href="#s3">{{Data / comparison table}}</a></li>
+<li><a href="#s4">{{Selection guide}}</a></li>
+<li><a href="#s5">{{References}}</a></li>
+</ol>
+</nav>
+
+<main>
+<!-- TODO: 页头 —— kicker / h1 / lead 替换为本手册主题 -->
+<header class="hero">
+<div class="kicker">{{SHORT KICKER, e.g. DOMAIN AND SCOPE}}</div>
+<h1>{{HANDBOOK TITLE}}</h1>
+<p class="lead">{{One or two sentences describing what this handbook covers and who it is for.}}</p>
+</header>
+
+<!-- TODO: 章节模板 —— 复制本 <section> 块扩展更多章节，id 递增（s6、s7…），编号同步递增 -->
+<section id="s1"><h2><span>01</span>{{Overview}}</h2>
+<p>{{Introductory paragraph. Keep prose concise; use tables and cards for dense information.}}</p>
+</section>
+
+<section id="s2"><h2><span>02</span>{{Core concepts}}</h2>
+<h3 id="s2a">2.1 {{Subtopic A}}</h3>
+<p>{{Explanation with <a href="https://example.com">inline links</a> to primary sources.}}</p>
+<!-- 公式 / 数值 / 命令行用 .eq 块 -->
+<div class="eq">{{formula = example}}</div>
+<h3 id="s2b">2.2 {{Subtopic B}}</h3>
+<div class="grid">
+<div class="card"><h4>{{Point 1}}</h4><p>{{Short description.}}</p></div>
+<div class="card"><h4>{{Point 2}}</h4><p>{{Short description.}}</p></div>
+<div class="card"><h4>{{Limit}}</h4><p>{{Caveats or failure modes.}}</p></div>
+</div>
+<!-- 重要提醒 / 常见误读用 .note 块 -->
+<p class="note">{{Key caveat or commonly misread result.}}</p>
+<!-- 插图：把 SVG/图片放进同目录，或内联 <svg> -->
+<figure>
+<svg viewBox="0 0 600 120" role="img" aria-label="{{Figure description}}"><rect x="1" y="1" width="598" height="118" rx="8" fill="none" stroke="#ddd6c8"/><text x="300" y="64" text-anchor="middle" fill="#5b6470" font-size="14">{{Figure placeholder}}</text></svg>
+<figcaption>{{Figure caption and source.}}</figcaption>
+</figure>
+</section>
+
+<!-- TODO: 表格 —— 大表用 .tbl 包裹以支持横向滚动；每行保持相同列数 -->
+<section id="s3"><h2><span>03</span>{{Data / comparison table}}</h2>
+<div class="tbl"><table>
+<tr><th>{{Column 1}}</th><th>{{Column 2}}</th><th>{{Column 3}}</th></tr>
+<tr><td>{{Example A}}</td><td>{{Value}}</td><td>{{Note}}</td></tr>
+<tr><td><a href="mailto:you@example.com" data-contact-open>{{Example B (contact link)}}</a></td><td>{{Value}}</td><td>{{Clicking opens the contact/email form below}}</td></tr>
+</table></div>
+<p>{{Explain how to read the table and what metrics must be compared on the same basis.}}</p>
+</section>
+
+<section id="s4"><h2><span>04</span>{{Selection guide}}</h2>
+<ol class="steps">
+<li>{{Step 1: define the requirement.}}</li>
+<li>{{Step 2: shortlist options.}}</li>
+<li>{{Step 3: verify specifications against primary sources.}}</li>
+</ol>
+</section>
+
+<section id="s5"><h2><span>05</span>{{References}}</h2>
+<ul>
+<li>{{Author, title, journal, volume, pages (year). <a href="...">Link</a>}}</li>
+</ul>
+</section>
+
+<footer>{{Handbook name}} · {{Last updated}} · {{License / contact}}</footer>
+</main>
+</div>
+
+<!-- TODO: 联系按钮与邮件弹窗 —— 把 quanpute@gmail.com 换成收件邮箱；不需要可整段删除 -->
+<button class="contact-fab" type="button" id="contact-open" aria-label="Contact me" title="Contact me">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="Close">×</button>
+<h2 id="contact-title">Contact me</h2>
+<p class="contact-intro">Tell me what you need. Submitting opens your email app with the details filled in — nothing is sent from this page.</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>Your name<input name="name" type="text" required autocomplete="name"></label>
+<label>Reply-to email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>Topic<select name="topic"><option>Device selection</option><option>Custom device / quotation</option><option>Collaboration</option><option>Other</option></select></label>
+<label>Requirement<textarea name="message" required placeholder="Requirements, quantity, timeline…"></textarea></label>
+<button type="submit">Open email</button>
+</form>
+<p class="contact-fallback">If nothing happens, email me directly at <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>.</p>
+</div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('contact-open'),modal=document.getElementById('contact-modal'),form=document.getElementById('contact-form');
+  if(!btn||!modal||!form)return;
+  function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
+  function hide(){modal.hidden=true;document.body.style.overflow=''}
+  btn.addEventListener('click',show);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-contact-open]'),function(el){el.addEventListener('click',function(e){e.preventDefault();show()})});
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var fd=new FormData(form),
+        name=(fd.get('name')||'').toString().trim(),
+        email=(fd.get('email')||'').toString().trim(),
+        topic=(fd.get('topic')||'').toString().trim(),
+        msg=(fd.get('message')||'').toString().trim(),
+        nl=String.fromCharCode(10),
+        body=['Name: '+name,'Reply-to: '+(email||'(not provided)'),'Topic: '+topic,'','Requirement:','',msg].join(nl),
+        subject='[Handbook] '+topic+(name?' — '+name:'');
+    window.location.href='mailto:'+form.getAttribute('data-email')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    hide();
+  });
+})();
+</script>
+</body>
+</html>
