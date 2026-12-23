@@ -176,3 +176,7 @@ DRO / PLDRO 询价
 ```
 
 首版最值得优先发布的是两张选型页、供应商参数表和 10 GHz 案例。它们能让读者从「了解术语」直接走到「确定架构、筛掉不合适的型号、发出可报价的规格」。原理页则负责解释这些决策，尤其是为什么陶瓷 \(Q\) 不等于整机相噪、系列覆盖不等于单台调谐范围，以及外参考锁定为什么不等于重启后相位可重复。 [onlinelibrary.wiley](https://onlinelibrary.wiley.com/doi/pdf/10.1002/047134608X.W4906)  https://en.wikipedia.org/wiki/Dielectric_resonator 融合这两部分内容，制作中英文的技术文档，格式采用 template.html 的格式
+
+## 2026-12-23 — Entry 2
+
+邮箱改成 quanpute@gmail.com

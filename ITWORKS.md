@@ -5,7 +5,7 @@
 - 版式基线：`template.html`（单文件自包含 HTML、内联 CSS/JS、左侧 sticky 目录、`.tbl` / `.note` / `.eq` / `.grid` / `.card` / `figure` / `ol.steps`、语言切换、联系弹窗）。
 - 双语文件：`index.html`（英文，默认）、`zh.html`（中文），通过 `hreflang` 与 `.lang-switch` 互链；两文件使用完全相同的 section id（`s1`–`s11` 及 `s2a`…`s6c`），便于对照维护。
 - 图标资源：`template.html` 引用的 `logo.png` / `favicon.ico` 等未随仓库提供，已用内联 SVG 站点标识替代并移除缺失的图标链接，避免断图。
-- 联系邮箱：`contact@example.com` 为占位符（两文件顶部与底部均留有 `TODO` 注释），上线前需替换为实际询价邮箱。
+- 联系邮箱：`quanpute@gmail.com`（与 `template.html` 默认收件邮箱一致；页脚、弹窗表单 `data-email` 和 fallback 链接均已同步）。
 
 ## 已执行且成功的命令
 - 获取 Wikipedia 原文与公式：
