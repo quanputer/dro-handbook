@@ -14,3 +14,4 @@
 - 结构与锚点校验（Python `html.parser` + 正则）：两文件均为 20 个 section/子锚点，29 条内部链接全部命中，`{{` 占位符 0 个，7 张表每行列数一致，3 个 `.calc` 块、3 张内联 SVG 图。
 - JS 语法校验：`node --check` 对 `index.html`、`zh.html` 的内联脚本均通过（OK）。
 - 相噪积分默认值核对：默认四点 (1000,-95)、(10000,-110)、(100000,-125)、(1000000,-140) dBc/Hz，f0=10 GHz，线性频偏梯形积分得 σ_φ = 2.039e-3 rad、σ_t = 0.032 fs。
+- 在 Chrome 中打开双语文档：`open -a "Google Chrome" /Users/wangzhengbo/development/dro-handbook/index.html /Users/wangzhengbo/development/dro-handbook/zh.html`；用 `osascript -e 'tell application "Google Chrome" to get URL of tabs of front window'` 确认两个 `file://` 标签页已加载。

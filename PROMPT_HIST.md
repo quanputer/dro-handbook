@@ -180,3 +180,7 @@ DRO / PLDRO 询价
 ## 2026-12-23 — Entry 2
 
 邮箱改成 quanpute@gmail.com
+
+## 2026-12-23 — Entry 3
+
+open in chrome
