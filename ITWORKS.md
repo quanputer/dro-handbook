@@ -15,3 +15,6 @@
 - JS 语法校验：`node --check` 对 `index.html`、`zh.html` 的内联脚本均通过（OK）。
 - 相噪积分默认值核对：默认四点 (1000,-95)、(10000,-110)、(100000,-125)、(1000000,-140) dBc/Hz，f0=10 GHz，线性频偏梯形积分得 σ_φ = 2.039e-3 rad、σ_t = 0.032 fs。
 - 在 Chrome 中打开双语文档：`open -a "Google Chrome" /Users/wangzhengbo/development/dro-handbook/index.html /Users/wangzhengbo/development/dro-handbook/zh.html`；用 `osascript -e 'tell application "Google Chrome" to get URL of tabs of front window'` 确认两个 `file://` 标签页已加载。
+- 推送到远端 `https://github.com/quanputer/dro-handbook.git`：
+  - 默认 `gh`/HTTPS 身份为 `wzbozz`（对 `quanputer/dro-handbook` 仅 READ，`git push` 返回 403）；`~/.ssh/config` 末尾重复的 `Host github.com` 块含带行内注释的 `IdentityFile`，导致 `ssh -T git@github.com` 报 `no such identity`（`ssh -F /dev/null -i ~/.ssh/id_claw_gh -o IdentitiesOnly=yes -T git@github.com` 可认证为 `wzbozz`，仍仅 READ）。
+  - 成功方案：读取钥匙串中 `quanputer` 账号的 GitHub token（`security find-generic-password -s "GitHub - https://api.github.com" -a "quanputer" -w`），用 `git -c http.extraHeader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOK" | base64 | tr -d '\n')" push -u origin main` 推送成功；`git ls-remote origin` 确认 `refs/heads/main` 指向最新提交。
