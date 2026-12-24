@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- Static topic page generated from deploy/routes.json; layout follows template.html -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase Noise to RMS Jitter Calculator with Worked Example | DRO Handbook</title>
+<meta name="description" content="Convert single-sideband phase noise (dBc/Hz) into RMS phase and time jitter. Includes formula, algorithm assumptions, a flat -100 dBc/Hz worked example and copyable test conditions.">
+<link rel="canonical" href="https://lowphasenoise.shop/phase-noise-calculator">
+<link rel="alternate" hreflang="en" href="https://lowphasenoise.shop/phase-noise-calculator">
+<link rel="alternate" hreflang="zh-CN" href="https://lowphasenoise.shop/zh/phase-noise-calculator">
+<link rel="alternate" hreflang="x-default" href="https://lowphasenoise.shop/phase-noise-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lowphasenoise.shop/"},{"@type":"ListItem","position":2,"name":"Phase Noise to RMS Jitter Calculator with Worked Example","item":"https://lowphasenoise.shop/phase-noise-calculator"}]},{"@type":"WebApplication","name":"Phase Noise to RMS Jitter Calculator with Worked Example","url":"https://lowphasenoise.shop/phase-noise-calculator","description":"Convert single-sideband phase noise (dBc/Hz) into RMS phase and time jitter. Includes formula, algorithm assumptions, a flat -100 dBc/Hz worked example and copyable test conditions.","applicationCategory":"EngineeringApplication","operatingSystem":"Any modern browser","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"DR / DRO Selection Handbook","url":"https://lowphasenoise.shop/"}}]}</script>
+<meta name="theme-color" content="#1d232b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
+h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+pre.eq{white-space:pre;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.calc{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.calc h4{margin:0 0 10px;font-size:16px}
+.calc .fields{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.calc label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--mute)}
+.calc input,.calc textarea{font:14px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-width:110px}
+.calc textarea{width:100%;min-height:86px;resize:vertical;margin-top:8px}
+.calc button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:700 13px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.calc button:hover{background:var(--ink)}
+.calc .out{font:500 14px/1.7 "JetBrains Mono",monospace;background:var(--code);border-radius:6px;padding:9px 12px;margin-top:10px;white-space:pre-wrap}
+.calc .hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+.crumbs{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}
+.copy-link{font:500 11px "JetBrains Mono",monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;color:var(--mute);padding:2px 7px;cursor:pointer;margin-left:8px}.copy-link:hover{color:var(--acc)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px}.btn.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line)}.btn:hover{opacity:.9}
+.status{font-size:12px;color:var(--acc2);margin:6px 0 0;min-height:1em}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+.contact-link{cursor:pointer}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+<svg class="site-logo" viewBox="0 0 200 62" role="img" aria-label="DR / DRO Handbook"><rect x="2" y="2" width="196" height="58" rx="10" fill="#fffdf8" stroke="#ddd6c8"/><ellipse cx="34" cy="31" rx="18" ry="12" fill="#efeae0" stroke="#c2410c" stroke-width="2"/><ellipse cx="34" cy="31" rx="10" ry="6" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="62" y="28" fill="#1d232b" font-size="16" font-weight="700" font-family="Noto Serif SC,serif">DR / DRO</text><text x="62" y="47" fill="#5b6470" font-size="10" font-family="JetBrains Mono,monospace">SELECTION HANDBOOK</text></svg>
+<div class="lang-switch" role="group" aria-label="Language"><a class="active" aria-current="page" href="/phase-noise-calculator" lang="en">EN</a><a href="/zh/phase-noise-calculator" lang="zh-CN">中文</a></div><b>Contents</b>
+<ol><li><a href="#result">Direct answer & worked example</a></li><li><a href="#method">Formula and assumptions</a></li><li><a href="#calc">Interactive calculator</a></li><li><a href="#validation">Validation and next steps</a></li><li><a href="#sources">Sources</a></li></ol>
+</nav>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#s9">Resources</a> / Phase noise to RMS jitter</nav>
+<header class="hero">
+<div class="kicker">ENGINEERING TOOL · PHASE NOISE → RMS JITTER</div>
+<h1>Phase Noise to RMS Jitter Calculator with Worked Example</h1>
+<p class="lead">For a flat −100 dBc/Hz SSB phase-noise floor from 1 kHz to 1 MHz at a 10 GHz carrier, the RMS phase jitter is <strong>0.0141351 rad</strong> and the RMS time jitter is <strong>224.97 fs (0.225 ps)</strong>. This page states the formula, algorithm assumptions and verification data, and provides a local calculator whose inputs stay in your browser.</p>
+</header>
+<section id="result"><h2><span>01</span>Direct answer and worked example<button type="button" class="copy-link" data-copy-link="result" aria-label="Copy section link">#</button></h2>
+
+<p>Using the small-phase-noise approximation with symmetric sidebands, a flat single-sideband noise density of <i>L</i>(<i>f</i>) = −100 dBc/Hz over 1 kHz ≤ <i>f</i> ≤ 1 MHz at <i>f</i><sub>0</sub> = 10 GHz gives:</p>
+<div class="tbl"><table>
+<tr><th>Input / output</th><th>Value</th><th>Basis</th></tr>
+<tr><td>Carrier <i>f</i><sub>0</sub></td><td>10 GHz (10<sup>10</sup> Hz)</td><td>Synthetic verification case, not a product measurement</td></tr>
+<tr><td>SSB phase noise <i>L</i>(<i>f</i>)</td><td>−100 dBc/Hz = 10<sup>−10</sup> /Hz</td><td>Flat from 1 kHz to 1 MHz</td></tr>
+<tr><td>Integration interval</td><td>[1,000 Hz, 1,000,000 Hz]</td><td>Positive offset frequencies; discrete spurs excluded</td></tr>
+<tr><td>Integrated area</td><td>10<sup>−10</sup> × (10<sup>6</sup> − 10<sup>3</sup>) = 9.99×10<sup>−5</sup></td><td>Linear <i>f</i> and linear power ratio density</td></tr>
+<tr><td>RMS phase jitter σ<sub>φ</sub></td><td>√(2 × 9.99×10<sup>−5</sup>) = <strong>0.0141351 rad</strong></td><td>Factor 2 from two symmetric sidebands</td></tr>
+<tr><td>RMS time jitter σ<sub>t</sub></td><td>0.0141351 / (2π × 10<sup>10</sup>) = <strong>224.97 fs</strong> (0.225 ps)</td><td>σ<sub>t</sub> = σ<sub>φ</sub> / (2π<i>f</i><sub>0</sub>)</td></tr>
+<tr><td>Same curve at 5 GHz</td><td><strong>449.93 fs</strong> (σ<sub>φ</sub> unchanged)</td><td>Time jitter scales as 1/<i>f</i><sub>0</sub></td></tr>
+</table></div>
+<p class="note">These two-point data are <strong>synthetic verification data</strong> for checking the arithmetic. They are not DRO or PLDRO measurements. Always report the integration interval and whether discrete spurs are included before comparing jitter figures. <a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-008.pdf">[ADI MT-008 Rev. A, 10/08, pp. 3–4]</a></p>
+</section>
+<section id="method"><h2><span>02</span>Formula and algorithm assumptions<button type="button" class="copy-link" data-copy-link="method" aria-label="Copy section link">#</button></h2>
+
+<div class="eq">sigma_phi = sqrt( 2 * integral_[f1..f2] 10^(L(f)/10) df )   [rad]
+sigma_t   = sigma_phi / (2 * pi * f0)                              [s]</div>
+<ul>
+<li><i>L</i>(<i>f</i>) is single-sideband phase noise in dBc/Hz at positive offset <i>f</i> (Hz); <i>f</i><sub>0</sub> is the carrier in Hz. Convert dBc/Hz to linear power ratio density <b>before</b> integrating—never integrate dB directly.</li>
+<li>The factor 2 accounts for the symmetric upper and lower sidebands under the small-phase-noise approximation. The integral is taken over the stated positive offset range [<i>f</i><sub>1</sub>, <i>f</i><sub>2</sub>].</li>
+<li>Algorithm: trapezoidal integration on <em>linear offset frequency</em> and <em>linear power ratio density</em> between consecutive provided points. Sparse sampling of a steep or curved phase-noise profile introduces integration error; add points where the slope changes. No log-frequency interpolation is applied here.</li>
+<li>Discrete spurs (reference spurs, harmonics, supply lines) are excluded unless explicitly included; treat them separately in the specification. <a href="https://www.nardamiteq.com/docs/D296.PDF">[Narda-MITEQ D-296]</a></li>
+</ul>
+</section>
+<section id="calc"><h2><span>03</span>Interactive calculator (browser-side only)<button type="button" class="copy-link" data-copy-link="calc" aria-label="Copy section link">#</button></h2>
+
+<p>Enter the carrier and at least two <code>offset_Hz, L_dBc_per_Hz</code> lines. Out-of-order rows are sorted before integration; the final interval is displayed. Invalid carriers, non-positive or duplicate offsets, non-numeric rows, out-of-range points and fewer than two points return an error. Nothing is uploaded.</p>
+<div class="calc" id="tc-calc">
+<div class="fields">
+<label>Carrier f<sub>0</sub> (GHz)<input id="tc-f0" type="number" step="any" value="10"></label>
+<label>Lower f<sub>1</sub> (Hz)<input id="tc-f1" type="number" step="any" value="1000"></label>
+<label>Upper f<sub>2</sub> (Hz)<input id="tc-f2" type="number" step="any" value="1000000"></label>
+</div>
+<label style="font-size:12px;font-weight:700;color:var(--mute)">SSB phase noise, one point per line: offset_Hz, L_dBc_per_Hz
+<textarea id="tc-data">1000, -100
+1000000, -100</textarea></label>
+<div class="btn-row">
+<button type="button" data-tc-action="compute">Calculate</button>
+<button type="button" data-tc-action="load-example" class="btn alt">Load example</button>
+<button type="button" data-tc-action="reset" class="btn alt">Reset</button>
+<button type="button" data-tc-action="copy-result" class="btn alt">Copy result</button>
+<button type="button" data-tc-action="copy-conditions" class="btn alt">Copy test conditions</button>
+</div>
+<div class="out" id="tc-out" aria-live="polite">Interval [1000, 1000000] Hz, sorted by offset, spurs excluded; sigma_phi = 1.413506e-2 rad; sigma_t = 224.967 fs (0.2250 ps)</div>
+<p class="status" id="tc-status" aria-live="polite"></p>
+<p class="hint">Shares the implementation used by the three calculators in <a href="/#s9">§9 Engineering resources</a>. Cross-check with <a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-008.pdf">ADI MT-008</a>.</p>
+</div>
+</section>
+<section id="validation"><h2><span>04</span>Validation checklist and next steps<button type="button" class="copy-link" data-copy-link="validation" aria-label="Copy section link">#</button></h2>
+
+<div class="tbl"><table>
+<tr><th>Case</th><th>Expected result</th><th>Purpose</th></tr>
+<tr><td>10 GHz, flat −100 dBc/Hz, 1 kHz–1 MHz</td><td>0.0141351 rad; 224.97 fs (±0.1%)</td><td>Synthetic arithmetic check</td></tr>
+<tr><td>5 GHz, same curve</td><td>449.93 fs</td><td>1/<i>f</i><sub>0</sub> scaling check</td></tr>
+<tr><td>10 GHz × 5 ppm/°C × 20 °C</td><td>1 MHz</td><td>Regression on the drift calculator</td></tr>
+<tr><td>Ideal ×10 frequency multiplier</td><td>+20 dB at the same offset</td><td>Regression on the multiplier calculator</td></tr>
+<tr><td>f<sub>0</sub> ≤ 0, duplicate offset, non-numeric line, &lt;2 points</td><td>Explicit error, no result</td><td>Input validation</td></tr>
+</table></div>
+<div class="btn-row"><a class="btn" href="/10ghz-dro">10 GHz ±100 kHz budget example</a><a class="btn alt" href="/#s9">Handbook calculators &amp; RFQ templates</a><a class="btn alt" href="/#s8">Measurement &amp; acceptance</a></div>
+</section>
+<section id="sources"><h2><span>05</span>Sources<button type="button" class="copy-link" data-copy-link="sources" aria-label="Copy section link">#</button></h2>
+
+<ul>
+<li>Walt Kester, <a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-008.pdf">MT-008: Converting Oscillator Phase Noise to Time Jitter</a>, Rev. A, 10/08, Analog Devices, pp. 3–4 (equations 2–3); <a href="https://www.analog.com/media/cn/training-seminars/tutorials/mt-008_cn.pdf">中文版</a>.</li>
+<li>Analog Devices, <a href="https://www.analog.com/en/resources/analog-dialogue/articles/phase-locked-loop-pll-fundamentals.html">PLL Fundamentals</a>.</li>
+<li>Narda-MITEQ, <a href="https://www.nardamiteq.com/docs/D296.PDF">PLDRO data sheet D-296</a> (phase-noise curve and test-condition requirements); <a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">DRO Series catalogue C-38</a>.</li>
+<li>Main handbook: <a href="/#s9">§9 Engineering resources</a> and <a href="/#s8">§8 Measurement &amp; acceptance</a>.</li>
+</ul>
+</section>
+<footer>DR / DRO Selection Handbook · Updated 2026-12-24 · Synthesised from the cited public sources; verify guaranteed specifications against the current datasheet revision · <a href="mailto:quanpute@gmail.com" data-contact-open>Enquiry</a></footer>
+</main>
+</div>
+<button class="contact-fab" type="button" id="contact-open" aria-label="Contact me" title="Contact me">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="Close">×</button>
+<h2 id="contact-title">Contact me</h2>
+<p class="contact-intro">Tell me what you need. Submitting opens your email app with the details filled in — nothing is sent from this page.</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>Your name<input name="name" type="text" required autocomplete="name"></label>
+<label>Reply-to email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>Topic<select name="topic"><option>Device selection</option><option>Custom device / quotation</option><option>Collaboration</option><option>Other</option></select></label>
+<label>Requirement<textarea name="message" required placeholder="Frequency, power, phase noise, operating temperature, quantity…"></textarea></label>
+<button type="submit">Open email</button>
+</form>
+<p class="contact-fallback">If nothing happens, email directly at <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>.</p>
+</div>
+</div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

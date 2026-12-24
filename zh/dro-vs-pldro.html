@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- Static topic page generated from deploy/routes.json; layout follows template.html -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自由振荡 DRO 与锁相 PLDRO 如何选型｜DRO 选型手册</title>
+<meta name="description" content="锁相 DRO 的相噪一定更低吗？从同步要求、全温频差、参考源、环路带宽、杂散与重锁时间对比自由振荡与锁相方案。">
+<link rel="canonical" href="https://lowphasenoise.shop/zh/dro-vs-pldro">
+<link rel="alternate" hreflang="en" href="https://lowphasenoise.shop/dro-vs-pldro">
+<link rel="alternate" hreflang="zh-CN" href="https://lowphasenoise.shop/zh/dro-vs-pldro">
+<link rel="alternate" hreflang="x-default" href="https://lowphasenoise.shop/dro-vs-pldro">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://lowphasenoise.shop/zh"},{"@type":"ListItem","position":2,"name":"自由振荡 DRO 与锁相 PLDRO 如何选型｜DRO 选型手册","item":"https://lowphasenoise.shop/zh/dro-vs-pldro"}]},{"@type":"Article","headline":"自由振荡 DRO 与锁相 PLDRO 如何选型｜DRO 选型手册","description":"锁相 DRO 的相噪一定更低吗？从同步要求、全温频差、参考源、环路带宽、杂散与重锁时间对比自由振荡与锁相方案。","inLanguage":"zh-CN","dateModified":"2026-12-24","author":{"@type":"Organization","name":"微波介质谐振器与低相噪频率源选型指南"},"publisher":{"@type":"Organization","name":"微波介质谐振器与低相噪频率源选型指南"},"mainEntityOfPage":"https://lowphasenoise.shop/zh/dro-vs-pldro"}]}</script>
+<meta name="theme-color" content="#1d232b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
+h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+pre.eq{white-space:pre;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.calc{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.calc h4{margin:0 0 10px;font-size:16px}
+.calc .fields{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.calc label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--mute)}
+.calc input,.calc textarea{font:14px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-width:110px}
+.calc textarea{width:100%;min-height:86px;resize:vertical;margin-top:8px}
+.calc button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:700 13px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.calc button:hover{background:var(--ink)}
+.calc .out{font:500 14px/1.7 "JetBrains Mono",monospace;background:var(--code);border-radius:6px;padding:9px 12px;margin-top:10px;white-space:pre-wrap}
+.calc .hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+.crumbs{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}
+.copy-link{font:500 11px "JetBrains Mono",monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;color:var(--mute);padding:2px 7px;cursor:pointer;margin-left:8px}.copy-link:hover{color:var(--acc)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px}.btn.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line)}.btn:hover{opacity:.9}
+.status{font-size:12px;color:var(--acc2);margin:6px 0 0;min-height:1em}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+.contact-link{cursor:pointer}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="目录">
+<svg class="site-logo" viewBox="0 0 200 62" role="img" aria-label="DR / DRO Handbook"><rect x="2" y="2" width="196" height="58" rx="10" fill="#fffdf8" stroke="#ddd6c8"/><ellipse cx="34" cy="31" rx="18" ry="12" fill="#efeae0" stroke="#c2410c" stroke-width="2"/><ellipse cx="34" cy="31" rx="10" ry="6" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="62" y="28" fill="#1d232b" font-size="16" font-weight="700" font-family="Noto Serif SC,serif">DR / DRO</text><text x="62" y="47" fill="#5b6470" font-size="10" font-family="JetBrains Mono,monospace">SELECTION HANDBOOK</text></svg>
+<div class="lang-switch" role="group" aria-label="Language"><a href="/dro-vs-pldro" lang="en">EN</a><a class="active" aria-current="page" href="/zh/dro-vs-pldro" lang="zh-CN">中文</a></div><b>本页目录</b>
+<ol><li><a href="#answer">直接结论与定义</a></li><li><a href="#comparison">对比表</a></li><li><a href="#decision">两条决策路径</a></li><li><a href="#acceptance">验收与来源</a></li></ol>
+</nav>
+<main>
+<nav class="crumbs" aria-label="面包屑"><a href="/zh">首页</a> / <a href="/zh#s6a">选型指南</a> / 自由振荡 DRO 与 PLDRO</nav>
+<header class="hero">
+<div class="kicker">架构选型 · 微波本振</div>
+<h1>自由振荡 DRO 与锁相 PLDRO 如何选型</h1>
+<p class="lead">锁相 DRO 的相噪一定低于自由振荡 DRO 吗？不一定。在环路带宽内，参考源与锁相环电路的噪声可能占主导；远离环路带宽时，振荡器本身的噪声往往占主导。应使用预定参考源，在相同载频与相同频偏下比较整条输出相噪曲线。<a href="https://www.nardamiteq.com/docs/D296.PDF">[Narda-MITEQ D-296]</a></p>
+</header>
+<section id="answer"><h2><span>01</span>直接结论与术语<button type="button" class="copy-link" data-copy-link="answer" aria-label="复制章节链接">#</button></h2>
+
+<p><strong>介质谐振器（DR）</strong>是储存微波能量、决定谐振频率的低损耗陶瓷块；<strong>介质谐振振荡器（DRO，dielectric resonator oscillator）</strong>在此基础上加入有源器件、耦合与输出网络，持续输出微波载波；<strong>锁相介质谐振振荡器（PLDRO，phase-locked dielectric resonator oscillator）</strong>则把 DRO 放入以外部基准为参考的锁相环。选型依据应是同步要求、全温频差、系统相关频偏处的相噪以及重锁行为，而不是「低相噪」这个标签本身。<a href="https://onlinelibrary.wiley.com/doi/pdf/10.1002/047134608X.W4906">[Wiley]</a> <a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></p>
+<div class="note">PLDRO 并非在每个频偏都更安静。应使用<em>实际参考源</em>下的完整输出相噪曲线，在相同载频与相同频偏处比较，而不是只比较 10 kHz 一个点。<a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></div>
+</section>
+<section id="comparison"><h2><span>02</span>对比表<button type="button" class="copy-link" data-copy-link="comparison" aria-label="复制章节链接">#</button></h2>
+
+<div class="tbl"><table>
+<tr><th>对比项</th><th>自由振荡 DRO（含温补）</th><th>PLDRO</th><th>数据手册 / 询价须确认</th></tr>
+<tr><td>外部同步</td><td>无，独立运行</td><td>需要外部基准（D-296 为 5–200 MHz 客户指定；PLO-4200 为 10 MHz）</td><td>参考频率、输入电平、连接器、相关频偏处的参考源相噪 <a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></td></tr>
+<tr><td>全温频差</td><td>由陶瓷 <i>τ</i><sub>f</sub>、温补、老化、供电和负载决定；10 GHz × 5 ppm/°C × 20 °C ≈ 1 MHz（目录平均斜率估算）</td><td>锁相环保持锁定期间跟随参考源</td><td>全温最大频差、预热时间、全温锁定状态 <a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">[C-38]</a></td></tr>
+<tr><td>相噪：环内与环外</td><td>各频偏均由振荡器自身噪声主导</td><td>环路带宽内由参考源 + PLL 主导；远离环路带宽由 DRO 主导</td><td>100 Hz 至 1 MHz 的完整曲线与保证点、测量底噪 <a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></td></tr>
+<tr><td>环路带宽</td><td>不适用</td><td>决定「参考主导」与「振荡器主导」的分界</td><td>索取环路带宽及曲线所用的实际参考源 <a href="https://www.analog.com/en/resources/analog-dialogue/articles/phase-locked-loop-pll-fundamentals.html">[ADI PLL Fundamentals]</a></td></tr>
+<tr><td>杂散与谐波</td><td>谐波与非谐波杂散</td><td>额外引入与参考 / 鉴相频率相关的杂散</td><td>参考杂散、谐波与其他离散谱线分别限值与测试频段、RBW <a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">[C-38]</a></td></tr>
+<tr><td>失锁告警与重锁时间</td><td>不适用</td><td>锁定指示、告警行为、恢复时间及重锁后相位</td><td>参考中断测试、重复上电、相干应用需记录重锁相位分布 <a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></td></tr>
+<tr><td>频率灵活性</td><td>机械微调或小范围电调，不是工作频带</td><td>锁定在参考上的固定载波，不是多频点合成器</td><td>区分系列覆盖与单台调谐范围；扫频/跳频应选 PLL/VCO 合成器 <a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">[C-38]</a></td></tr>
+</table></div>
+<p>公开资料示例：<a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">Narda-MITEQ C-38</a>（2.4–40 GHz DRO 系列，标准组按频段最小输出 +11/+13 dBm）、<a href="https://www.nardamiteq.com/docs/D296.PDF">D-296</a>（次谐波 1.75–7 GHz、基波 7–13 GHz、倍频 13–26 GHz；外参考 5–200 MHz 客户指定；最小 +13 dBm）、<a href="https://www.nardamiteq.com/docs/D210B.PDF">D-210B</a>（推频、牵引与温漂定义）及 <a href="https://microwave-dynamics.com/product/phase-locked-oscillator-with-a-dual-loop-external-10-mhz-external-reference/">Microwave Dynamics PLO-4200</a>。典型值不等于保证值。</p>
+</section>
+<section id="decision"><h2><span>03</span>两条决策路径<button type="button" class="copy-link" data-copy-link="decision" aria-label="复制章节链接">#</button></h2>
+
+<ol class="steps">
+<li><strong>多通道必须共用公共参考：</strong>优先比较 PLDRO，核对参考输入电平与参考源相噪，再验收锁定及通道间相位一致性。共用 10 MHz 基准只能对齐频率，<strong>不能</strong>保证掉电重启或重锁后具有确定的相对射频相位；若实验依赖绝对相位，须单独测量相位重复性。<a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a> <a href="/zh#s5">[手册 §5]</a></li>
+<li><strong>无外部同步要求：</strong>先核算自由振荡方案的全温误差。10 GHz、±100 kHz、相对校准点 20 °C 时，仅 5 ppm/°C 平均斜率就估算出 1 MHz，达到预算 10 倍；发出询价前需比较温补或锁相方案。<a href="/zh/10ghz-dro">[10 GHz 预算算例]</a> <a href="/zh#s6a">[手册 §6.1]</a></li>
+</ol>
+<div class="btn-row"><a class="btn" href="/zh/10ghz-dro">10 GHz ±100 kHz 预算</a><a class="btn alt" href="/zh/phase-noise-calculator">相噪转 RMS 抖动</a><a class="btn alt" href="/zh#s9">询价模板</a></div>
+</section>
+<section id="acceptance"><h2><span>04</span>验收与来源<button type="button" class="copy-link" data-copy-link="acceptance" aria-label="复制章节链接">#</button></h2>
+
+<ul>
+<li>相噪：完整曲线与指定保证点（100 Hz、1 kHz、10 kHz、100 kHz、1 MHz），注明载频、输出功率、参考源与测量底噪。<a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></li>
+<li>温漂、推频（kHz/V）与牵引（VSWR、反射相位扫描条件、峰峰口径）。<a href="https://www.nardamiteq.com/docs/D210B.PDF">[D-210B]</a></li>
+<li>锁定与相干性：正常上电、参考中断、恢复时间，以及需要时的重复启动相位分布。<a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></li>
+<li>主手册：<a href="/zh#s4b">§4.2 架构对比</a>、<a href="/zh#s6a">§6.1 决策路径</a>、<a href="/zh#s8">§8 测量与验收</a>。</li>
+</ul>
+</section>
+<footer>微波介质谐振器与低相噪频率源选型指南 · 更新 2026-12-24 · 内容综合自上述公开资料，保证值请以现行数据手册版本为准 · <a href="mailto:quanpute@gmail.com" data-contact-open>联系询价</a></footer>
+</main>
+</div>
+<button class="contact-fab" type="button" id="contact-open" aria-label="联系我" title="联系我">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="关闭">×</button>
+<h2 id="contact-title">联系我</h2>
+<p class="contact-intro">请说明您的需求。提交后会调用本机邮件客户端并填好内容——本页面不会发送任何数据。</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>姓名<input name="name" type="text" required autocomplete="name"></label>
+<label>回信邮箱<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>主题<select name="topic"><option>器件选型</option><option>定制 / 询价</option><option>合作</option><option>其他</option></select></label>
+<label>需求说明<textarea name="message" required placeholder="频率、功率、相噪、工作温区、数量…"></textarea></label>
+<button type="submit">打开邮件客户端</button>
+</form>
+<p class="contact-fallback">若没有反应，请直接发送邮件至 <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>.</p>
+</div>
+</div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Canonicalise legacy HTML and trailing-slash paths in one permanent hop.
+# Host-level alias redirects (www, five subdomains, workers.dev) are configured
+# in Cloudflare Redirect Rules / DNS; see deploy/redirect-rules.md.
+/index.html  /  301
+/zh.html  /zh  301
+/zh/  /zh  301
+/phase-noise-calculator.html  /phase-noise-calculator  301
+/phase-noise-calculator/  /phase-noise-calculator  301
+/zh/phase-noise-calculator.html  /zh/phase-noise-calculator  301
+/zh/phase-noise-calculator/  /zh/phase-noise-calculator  301
+/dro-vs-pldro.html  /dro-vs-pldro  301
+/dro-vs-pldro/  /dro-vs-pldro  301
+/zh/dro-vs-pldro.html  /zh/dro-vs-pldro  301
+/zh/dro-vs-pldro/  /zh/dro-vs-pldro  301
+/10ghz-dro.html  /10ghz-dro  301
+/10ghz-dro/  /10ghz-dro  301
+/zh/10ghz-dro.html  /zh/10ghz-dro  301
+/zh/10ghz-dro/  /zh/10ghz-dro  301

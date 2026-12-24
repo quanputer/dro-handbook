@@ -18,3 +18,11 @@
 - 推送到远端 `https://github.com/quanputer/dro-handbook.git`：
   - 默认 `gh`/HTTPS 身份为 `wzbozz`（对 `quanputer/dro-handbook` 仅 READ，`git push` 返回 403）；`~/.ssh/config` 末尾重复的 `Host github.com` 块含带行内注释的 `IdentityFile`，导致 `ssh -T git@github.com` 报 `no such identity`（`ssh -F /dev/null -i ~/.ssh/id_claw_gh -o IdentitiesOnly=yes -T git@github.com` 可认证为 `wzbozz`，仍仅 READ）。
   - 成功方案：读取钥匙串中 `quanputer` 账号的 GitHub token（`security find-generic-password -s "GitHub - https://api.github.com" -a "quanputer" -w`），用 `git -c http.extraHeader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOK" | base64 | tr -d '\n')" push -u origin main` 推送成功；`git ls-remote origin` 确认 `refs/heads/main` 指向最新提交。
+
+## SEO / GEO 优化实施（2026-12-24）
+- 解包上级目录 GBK 编码的 `DRO-SEO-GEO.zip`：`python3 zipfile` 将 `cp437` 文件名按 `gbk` 解码后提取到临时目录，得到 `实施任务书.md`、`SEO效果记录.csv`、`AI引用抽查.csv`。
+- 路由表驱动：`deploy/routes.json` → `python3 build.py` 生成 `sitemap.xml`、`robots.txt`、`_redirects` 并校验 8 页元数据/内链；`python3 tests/verify.py` 校验锚点、JSON-LD、静态内容与 `assets/site.js` 数学/输入校验（Node `vm` 执行）。
+- 验证结果：`VALIDATION OK: 8 canonical pages`；`JS OK: phi=0.0141351 t10=224.967fs t5=449.933fs`；`VERIFY OK: 8 pages, anchors, metadata, sitemap/robots/redirects, calculator regressions`。
+- 浏览器验证：本地 `python3 -m http.server 8765` + Chrome headless `--dump-dom` 确认共享 `assets/site.js` 在中英文页面正确渲染（10 GHz 224.967 fs、32.454 fs；中文 224.967 fs），标题与语言正确。Python 简易服务器不支持无扩展名路径，主题页预览使用 `.html` 路径；Cloudflare Pages 提供 pretty URLs。
+- 关键修正：秒→飞秒换算为 ×1e15（非 ×1e12），已同步修正 `assets/site.js` 与首页预渲染结果。
+- 无 Cloudflare 管理凭据，主机级 301 规则与抓取核查以 `deploy/redirect-rules.md`、`SEO-EXECUTION.md` 交付为待执行项。

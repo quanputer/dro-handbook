@@ -11,10 +11,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dielectric Resonators &amp; Low-Phase-Noise Frequency Sources — Selection Handbook</title>
-<link rel="alternate" hreflang="en" href="index.html">
-<link rel="alternate" hreflang="zh-CN" href="zh.html">
-<link rel="alternate" hreflang="x-default" href="index.html">
+<title>DRO &amp; PLDRO Selection Guide | Dielectric Resonators and Phase Noise</title>
+<meta name="description" content="Compare free-running and phase-locked DROs, check a 10 GHz frequency budget, and convert measured phase noise to RMS time jitter.">
+<link rel="canonical" href="https://lowphasenoise.shop/">
+<link rel="alternate" hreflang="en" href="https://lowphasenoise.shop/">
+<link rel="alternate" hreflang="zh-CN" href="https://lowphasenoise.shop/zh">
+<link rel="alternate" hreflang="x-default" href="https://lowphasenoise.shop/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"DR / DRO Selection Handbook","url":"https://lowphasenoise.shop/","inLanguage":"en","alternateName":"DRO & PLDRO Selection Guide"}</script>
 <meta name="theme-color" content="#1d232b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -67,6 +70,10 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 .calc button:hover{background:var(--ink)}
 .calc .out{font:500 14px/1.7 "JetBrains Mono",monospace;background:var(--code);border-radius:6px;padding:9px 12px;margin-top:10px;white-space:pre-wrap}
 .calc .hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+.crumbs{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}
+.copy-link{font:500 11px "JetBrains Mono",monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;color:var(--mute);padding:2px 7px;cursor:pointer;margin-left:8px}.copy-link:hover{color:var(--acc)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px}.btn.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line)}.btn:hover{opacity:.9}
+.status{font-size:12px;color:var(--acc2);margin:6px 0 0;min-height:1em}
 .contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
 .contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
 .contact-fab svg{width:21px;height:21px;display:block}
@@ -94,7 +101,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <div class="wrap">
 <nav class="toc" aria-label="Contents">
 <svg class="site-logo" viewBox="0 0 200 62" role="img" aria-label="DR / DRO Handbook"><rect x="2" y="2" width="196" height="58" rx="10" fill="#fffdf8" stroke="#ddd6c8"/><ellipse cx="34" cy="31" rx="18" ry="12" fill="#efeae0" stroke="#c2410c" stroke-width="2"/><ellipse cx="34" cy="31" rx="10" ry="6" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="62" y="28" fill="#1d232b" font-size="16" font-weight="700" font-family="Noto Serif SC,serif">DR / DRO</text><text x="62" y="47" fill="#5b6470" font-size="10" font-family="JetBrains Mono,monospace">SELECTION HANDBOOK</text></svg>
-<div class="lang-switch" role="group" aria-label="Language"><a class="active" href="index.html" lang="en" aria-current="page">EN</a><a href="zh.html" lang="zh-CN">中文</a></div><b>Contents</b>
+<div class="lang-switch" role="group" aria-label="Language"><a class="active" href="/" lang="en" aria-current="page">EN</a><a href="/zh" lang="zh-CN">中文</a></div><b>Contents</b>
 <ol>
 <li><a href="#s1">Overview &amp; two entries</a></li>
 <li><a href="#s2">History &amp; physical basis</a>
@@ -130,6 +137,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <div class="card"><h4>Entry C — PLDRO zone</h4><p>When the carrier must lock to an external reference or share a system frequency plan. Also check reference input conditions, lock time, loss-of-lock behaviour, and phase repeatability. <a href="https://www.nardamiteq.com/docs/D296.PDF">[Narda-MITEQ D-296]</a></p></div>
 </div>
 <p class="note">The site's first screen should offer two buttons—"Select a passive DR" and "Select a microwave source"—so readers do not have to read theory before entering a selection path. In every parameter table keep <strong>typical value</strong>, <strong>guaranteed value</strong>, <strong>test conditions</strong>, and <strong>datasheet revision</strong> as separate fields; never treat a product series' frequency coverage as one unit's tuning range. <a href="https://www.nardamiteq.com/docs/D296.PDF">[Narda-MITEQ D-296]</a></p>
+<div class="btn-row"><a class="btn" href="/phase-noise-calculator">Phase noise → RMS jitter calculator</a><a class="btn alt" href="/dro-vs-pldro">Free-running DRO vs PLDRO</a><a class="btn alt" href="/10ghz-dro">10 GHz ±100 kHz budget</a></div>
 <h3>Document map</h3>
 <div class="tbl"><table>
 <tr><th>Section</th><th>Topics</th><th>Question the reader resolves</th></tr>
@@ -193,6 +201,7 @@ a = radius (mm), L = length (mm); accuracy ~2% for 0.5 &lt; a/L &lt; 2 and 30 &l
 <tr><td>PLDRO</td><td>Fixed microwave output, external-reference synchronisation, or better long-term stability</td><td>Different noise sources dominate inside vs outside the loop; also accept reference spurs, lock status, and loss-of-lock recovery. <a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></td></tr>
 <tr><td>Programmable PLL/VCO synthesizer</td><td>Multi-frequency, sweep, hop, or fast switching</td><td>Compare noise, spurs, and settling time across the whole band; never let one best frequency point represent the full range. <a href="https://www.analog.com/en/resources/analog-dialogue/articles/phase-locked-loop-pll-fundamentals.html">[Analog Devices]</a></td></tr>
 </table></div>
+<p>See the focused comparison <a href="/dro-vs-pldro">Free-Running DRO vs PLDRO: How to Choose a Microwave LO</a> for loop-bandwidth noise, spurs, loss-of-lock alarm and re-lock acceptance.</p>
 <figure>
 <svg viewBox="0 0 640 140" role="img" aria-label="PLDRO block diagram: external reference into phase detector, loop filter, electronic tuning input of DRO, output via buffer or multiplier, with feedback"><rect x="1" y="1" width="638" height="138" rx="8" fill="none" stroke="#ddd6c8"/><rect x="20" y="46" width="92" height="44" rx="6" fill="#efeae0" stroke="#1d232b"/><text x="66" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">External ref</text><text x="66" y="81" text-anchor="middle" fill="#5b6470" font-size="10">5–200 MHz</text><rect x="150" y="46" width="92" height="44" rx="6" fill="#fffdf8" stroke="#0f766e"/><text x="196" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">Phase det.</text><text x="196" y="81" text-anchor="middle" fill="#5b6470" font-size="10">+ divider</text><rect x="280" y="46" width="92" height="44" rx="6" fill="#fffdf8" stroke="#0f766e"/><text x="326" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">Loop filter</text><rect x="410" y="46" width="96" height="44" rx="6" fill="#efeae0" stroke="#c2410c" stroke-width="2"/><text x="458" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">DRO / DR</text><text x="458" y="81" text-anchor="middle" fill="#5b6470" font-size="10">EO tune</text><rect x="544" y="46" width="78" height="44" rx="6" fill="#fffdf8" stroke="#1d232b"/><text x="583" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">Buffer /</text><text x="583" y="81" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">×N out</text><path d="M112 68 H150 M242 68 H280 M372 68 H410 M506 68 H544" stroke="#1d232b" stroke-width="2"/><path d="M583 90 V120 H196 V90" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/><text x="390" y="117" text-anchor="middle" fill="#0f766e" font-size="11" font-family="JetBrains Mono,monospace">feedback / divider</text></svg>
 <figcaption>Figure 2. A PLDRO is a DRO inside a phase-locked loop. In-loop noise is dominated by the reference and PLL circuitry; out-of-loop noise is dominated by the oscillator itself, while output buffers and frequency multipliers add further noise and spurs. <a href="https://www.nardamiteq.com/docs/D296.PDF">[Narda-MITEQ D-296]</a></figcaption>
@@ -241,6 +250,7 @@ a = radius (mm), L = length (mm); accuracy ~2% for 0.5 &lt; a/L &lt; 2 and 30 &l
 <p>In procurement, reserve margin and require a <strong>full-temperature maximum frequency excursion guarantee</strong>. If the system already has a common 10 MHz reference, put an externally referenced PLDRO into the comparison and verify phase noise and re-lock behaviour. <a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></p>
 <p>Power budget: if the following stage needs +10 dBm and the worst-case loss between the LO module and that stage is 3 dB, specify a minimum output power of:</p>
 <div class="eq">P_out,min = +10 dBm + 3 dB = +13 dBm (guaranteed over the full operating temperature range, at the specified supply and 50 ohm, with any extra system margin added separately)</div>
+<p>Full derivation and an assumed worst-case error allocation: <a href="/10ghz-dro">10 GHz DRO Selection: Can You Meet ±100 kHz?</a></p>
 </section>
 
 <section id="s7"><h2><span>07</span>Devices and suppliers: first-release candidate entries</h2>
@@ -276,6 +286,7 @@ a = radius (mm), L = length (mm); accuracy ~2% for 0.5 &lt; a/L &lt; 2 and 30 &l
 </section>
 
 <section id="s9"><h2><span>09</span>Engineering resources: calculators and RFQ templates</h2>
+<p>For a citable, standalone version with a worked −100 dBc/Hz flat-phase-noise example, use <a href="/phase-noise-calculator">Phase Noise to RMS Jitter Calculator with Worked Example</a>. All three calculators below share the same browser-side implementation; inputs are never uploaded.</p>
 <h3>9.1 Three lightweight calculators</h3>
 <div class="calc" id="calc-drift">
 <h4>A. Linear temperature-drift estimator</h4>
@@ -312,7 +323,7 @@ a = radius (mm), L = length (mm); accuracy ~2% for 0.5 &lt; a/L &lt; 2 and 30 &l
 100000, -125
 1000000, -140</textarea></label>
 <button type="button" data-calc="int">Integrate</button>
-<div class="out" id="it-out" aria-live="polite">Interval [1000, 1000000] Hz, spurs excluded; sigma_phi = 2.039e-3 rad; sigma_t = 0.032 fs</div>
+<div class="out" id="it-out" aria-live="polite">Interval [1000, 1000000] Hz, spurs excluded; sigma_phi = 2.039e-3 rad; sigma_t = 32.454 fs (0.0325 ps)</div>
 <p class="hint">Small-phase-noise approximation: σ<sub>φ</sub> = sqrt(2 · ∫<sub>f1</sub><sup>f2</sup> 10<sup>L(f)/10</sup> df), σ<sub>t</sub> = σ<sub>φ</sub> / (2π f<sub>0</sub>); trapezoidal integration in linear offset frequency. Always display the integration interval and whether discrete spurs are included, otherwise results from different conventions must not be ranked against each other. <a href="https://www.analog.com/en/resources/analog-dialogue/articles/phase-locked-loop-pll-fundamentals.html">[Analog Devices]</a></p>
 </div>
 <h3>9.2 Copy-ready RFQ templates</h3>
@@ -394,64 +405,6 @@ Delivery: lot dispersion data, test report, sample and volume lead time.</pre>
 <p class="contact-fallback">If nothing happens, email directly at <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>.</p>
 </div>
 </div>
-<script>
-(function(){
-  var btn=document.getElementById('contact-open'),modal=document.getElementById('contact-modal'),form=document.getElementById('contact-form');
-  if(btn&&modal&&form){
-    function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
-    function hide(){modal.hidden=true;document.body.style.overflow=''}
-    btn.addEventListener('click',show);
-    Array.prototype.forEach.call(document.querySelectorAll('[data-contact-open]'),function(el){el.addEventListener('click',function(e){e.preventDefault();show()})});
-    Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
-    form.addEventListener('submit',function(e){
-      e.preventDefault();
-      var fd=new FormData(form),
-          name=(fd.get('name')||'').toString().trim(),
-          email=(fd.get('email')||'').toString().trim(),
-          topic=(fd.get('topic')||'').toString().trim(),
-          msg=(fd.get('message')||'').toString().trim(),
-          nl=String.fromCharCode(10),
-          body=['Name: '+name,'Reply-to: '+(email||'(not provided)'),'Topic: '+topic,'','Requirement:','',msg].join(nl),
-          subject='[DR/DRO Handbook] '+topic+(name?' — '+name:'');
-      window.location.href='mailto:'+form.getAttribute('data-email')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-      hide();
-    });
-  }
-  function fmt(x){return x.toFixed(x<1?6:3)}
-  Array.prototype.forEach.call(document.querySelectorAll('[data-calc]'),function(b){
-    b.addEventListener('click',function(){
-      var kind=b.getAttribute('data-calc');
-      if(kind==='drift'){
-        var f=+document.getElementById('dr-f').value,tc=+document.getElementById('dr-tc').value,dt=+document.getElementById('dr-dt').value;
-        if(!isFinite(f)||!isFinite(tc)||!isFinite(dt)){document.getElementById('dr-out').textContent='Invalid input';return}
-        var dHz=f*1e9*tc*1e-6*dt;
-        document.getElementById('dr-out').textContent='Delta f = '+fmt(dHz/1e6)+' MHz ('+fmt(dHz/1e3)+' kHz) linear estimate; not a guaranteed full-temperature excursion';
-      }else if(kind==='mult'){
-        var fin=+document.getElementById('ml-fin').value,N=+document.getElementById('ml-n').value,L=+document.getElementById('ml-l').value;
-        if(!isFinite(fin)||!isFinite(N)||N<=0||!isFinite(L)){document.getElementById('ml-out').textContent='Invalid input (N must be > 0)';return}
-        var d=20*Math.log10(N);
-        document.getElementById('ml-out').textContent='20*log10('+N+') = +'+d.toFixed(2)+' dB; ideal L_out = '+(L+d).toFixed(2)+' dBc/Hz at f_out = '+(fin*N)+' GHz';
-      }else if(kind==='int'){
-        var f0=+document.getElementById('it-f0').value,f1=+document.getElementById('it-f1').value,f2=+document.getElementById('it-f2').value;
-        var lines=document.getElementById('it-data').value.split(/\r?\n/),pts=[];
-        lines.forEach(function(ln){
-          var p=ln.split(/[,\s]+/).filter(Boolean),o=parseFloat(p[0]),l=parseFloat(p[1]);
-          if(isFinite(o)&&isFinite(l)&&o>0&&o>=f1&&o<=f2)pts.push([o,l]);
-        });
-        pts.sort(function(a,b){return a[0]-b[0]});
-        if(pts.length<2||!(f0>0)||!(f2>f1)){document.getElementById('it-out').textContent='Need at least two valid points inside [f1, f2] and f0 > 0.';return}
-        var iarea=0;
-        for(var i=1;i<pts.length;i++){
-          var dx=pts[i][0]-pts[i-1][0];
-          iarea+=0.5*(Math.pow(10,pts[i-1][1]/10)+Math.pow(10,pts[i][1]/10))*dx;
-        }
-        var phi=Math.sqrt(2*iarea),t=phi/(2*Math.PI*f0*1e9);
-        document.getElementById('it-out').textContent='Interval ['+f1+', '+f2+'] Hz, spurs excluded; sigma_phi = '+phi.toExponential(3)+' rad; sigma_t = '+(t*1e12).toFixed(3)+' fs';
-      }
-    });
-  });
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

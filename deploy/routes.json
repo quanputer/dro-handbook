@@ -1,0 +1,91 @@
+{
+  "site": "https://lowphasenoise.shop",
+  "default_lang": "en",
+  "canonical_host": "lowphasenoise.shop",
+  "aliases": [
+    "www.lowphasenoise.shop",
+    "lowphasenoise.store",
+    "www.lowphasenoise.store",
+    "low-phasenoise.store",
+    "www.low-phasenoise.store",
+    "low-phasenoise.shop",
+    "www.low-phasenoise.shop",
+    "lowphasenoise.solutions",
+    "www.lowphasenoise.solutions",
+    "low-phasenoise.solutions",
+    "www.low-phasenoise.solutions",
+    "dro-handbook.quanpute.workers.dev"
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "type": "WebSite",
+      "en": {
+        "path": "/",
+        "file": "index.html",
+        "title": "DRO & PLDRO Selection Guide | Dielectric Resonators and Phase Noise",
+        "description": "Compare free-running and phase-locked DROs, check a 10 GHz frequency budget, and convert measured phase noise to RMS time jitter."
+      },
+      "zh": {
+        "path": "/zh",
+        "file": "zh.html",
+        "title": "DRO 与 PLDRO 选型手册｜介质谐振器、相位噪声与抖动计算",
+        "description": "根据同步要求和频率预算选择自由振荡或锁相 DRO。用 10 GHz 本振算例核对温漂，并将单边带相噪曲线换算为 RMS 时间抖动。"
+      }
+    },
+    {
+      "id": "phase-noise-calculator",
+      "type": "WebApplication",
+      "en": {
+        "path": "/phase-noise-calculator",
+        "file": "phase-noise-calculator.html",
+        "title": "Phase Noise to RMS Jitter Calculator with Worked Example | DRO Handbook",
+        "description": "Convert single-sideband phase noise (dBc/Hz) into RMS phase and time jitter. Includes formula, algorithm assumptions, a flat -100 dBc/Hz worked example and copyable test conditions."
+      },
+      "zh": {
+        "path": "/zh/phase-noise-calculator",
+        "file": "zh/phase-noise-calculator.html",
+        "title": "相位噪声转 RMS 时间抖动计算器与算例｜DRO 选型手册",
+        "description": "将单边带相噪（dBc/Hz）换算为 RMS 相位抖动与时间抖动，附公式、算法假设、−100 dBc/Hz 平坦相噪算例与可复制测试条件。"
+      }
+    },
+    {
+      "id": "dro-vs-pldro",
+      "type": "Article",
+      "en": {
+        "path": "/dro-vs-pldro",
+        "file": "dro-vs-pldro.html",
+        "title": "Free-Running DRO vs PLDRO: How to Choose a Microwave LO | DRO Handbook",
+        "description": "Does a PLDRO always have lower phase noise? Compare synchronisation, full-temperature drift, reference quality, loop bandwidth, spurs and re-lock time."
+      },
+      "zh": {
+        "path": "/zh/dro-vs-pldro",
+        "file": "zh/dro-vs-pldro.html",
+        "title": "自由振荡 DRO 与锁相 PLDRO 如何选型｜DRO 选型手册",
+        "description": "锁相 DRO 的相噪一定更低吗？从同步要求、全温频差、参考源、环路带宽、杂散与重锁时间对比自由振荡与锁相方案。"
+      }
+    },
+    {
+      "id": "10ghz-dro",
+      "type": "Article",
+      "en": {
+        "path": "/10ghz-dro",
+        "file": "10ghz-dro.html",
+        "title": "10 GHz DRO Selection: Can You Meet ±100 kHz? | DRO Handbook",
+        "description": "A 10 GHz ±100 kHz budget is ±10 ppm. With a 20 °C excursion, drift alone allows 0.5 ppm/°C; see the assumed worst-case budget and RFQ checklist."
+      },
+      "zh": {
+        "path": "/zh/10ghz-dro",
+        "file": "zh/10ghz-dro.html",
+        "title": "10 GHz 本振如何满足 ±100 kHz 频率预算｜DRO 选型手册",
+        "description": "10 GHz 的 ±100 kHz 相当于 ±10 ppm；温差 20 °C 时全部预算给温漂仅允许 0.5 ppm/°C。附假设的最坏情况预算表与询价清单。"
+      }
+    }
+  ],
+  "static_indexable": ["sitemap.xml"],
+  "legacy_redirects": [
+    { "from": "/index.html", "to": "/", "status": 301 },
+    { "from": "/zh.html", "to": "/zh", "status": 301 },
+    { "from": "/zh/", "to": "/zh", "status": 301 }
+  ]
+}

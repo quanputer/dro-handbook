@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- Static topic page generated from deploy/routes.json; layout follows template.html -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相位噪声转 RMS 时间抖动计算器与算例｜DRO 选型手册</title>
+<meta name="description" content="将单边带相噪（dBc/Hz）换算为 RMS 相位抖动与时间抖动，附公式、算法假设、−100 dBc/Hz 平坦相噪算例与可复制测试条件。">
+<link rel="canonical" href="https://lowphasenoise.shop/zh/phase-noise-calculator">
+<link rel="alternate" hreflang="en" href="https://lowphasenoise.shop/phase-noise-calculator">
+<link rel="alternate" hreflang="zh-CN" href="https://lowphasenoise.shop/zh/phase-noise-calculator">
+<link rel="alternate" hreflang="x-default" href="https://lowphasenoise.shop/phase-noise-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://lowphasenoise.shop/zh"},{"@type":"ListItem","position":2,"name":"相位噪声转 RMS 时间抖动计算器与算例｜DRO 选型手册","item":"https://lowphasenoise.shop/zh/phase-noise-calculator"}]},{"@type":"WebApplication","name":"相位噪声转 RMS 时间抖动计算器与算例｜DRO 选型手册","url":"https://lowphasenoise.shop/zh/phase-noise-calculator","description":"将单边带相噪（dBc/Hz）换算为 RMS 相位抖动与时间抖动，附公式、算法假设、−100 dBc/Hz 平坦相噪算例与可复制测试条件。","applicationCategory":"EngineeringApplication","operatingSystem":"Any modern browser","inLanguage":"zh-CN","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"微波介质谐振器与低相噪频率源选型指南","url":"https://lowphasenoise.shop/zh"}}]}</script>
+<meta name="theme-color" content="#1d232b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
+h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+pre.eq{white-space:pre;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.calc{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.calc h4{margin:0 0 10px;font-size:16px}
+.calc .fields{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.calc label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--mute)}
+.calc input,.calc textarea{font:14px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-width:110px}
+.calc textarea{width:100%;min-height:86px;resize:vertical;margin-top:8px}
+.calc button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:700 13px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.calc button:hover{background:var(--ink)}
+.calc .out{font:500 14px/1.7 "JetBrains Mono",monospace;background:var(--code);border-radius:6px;padding:9px 12px;margin-top:10px;white-space:pre-wrap}
+.calc .hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+.crumbs{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}
+.copy-link{font:500 11px "JetBrains Mono",monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;color:var(--mute);padding:2px 7px;cursor:pointer;margin-left:8px}.copy-link:hover{color:var(--acc)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px}.btn.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line)}.btn:hover{opacity:.9}
+.status{font-size:12px;color:var(--acc2);margin:6px 0 0;min-height:1em}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+.contact-link{cursor:pointer}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="目录">
+<svg class="site-logo" viewBox="0 0 200 62" role="img" aria-label="DR / DRO Handbook"><rect x="2" y="2" width="196" height="58" rx="10" fill="#fffdf8" stroke="#ddd6c8"/><ellipse cx="34" cy="31" rx="18" ry="12" fill="#efeae0" stroke="#c2410c" stroke-width="2"/><ellipse cx="34" cy="31" rx="10" ry="6" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="62" y="28" fill="#1d232b" font-size="16" font-weight="700" font-family="Noto Serif SC,serif">DR / DRO</text><text x="62" y="47" fill="#5b6470" font-size="10" font-family="JetBrains Mono,monospace">SELECTION HANDBOOK</text></svg>
+<div class="lang-switch" role="group" aria-label="Language"><a href="/phase-noise-calculator" lang="en">EN</a><a class="active" aria-current="page" href="/zh/phase-noise-calculator" lang="zh-CN">中文</a></div><b>本页目录</b>
+<ol><li><a href="#result">直接结论与算例</a></li><li><a href="#method">公式与算法假设</a></li><li><a href="#calc">交互式计算器</a></li><li><a href="#validation">验证清单与下一步</a></li><li><a href="#sources">参考资料</a></li></ol>
+</nav>
+<main>
+<nav class="crumbs" aria-label="面包屑"><a href="/zh">首页</a> / <a href="/zh#s9">工程资源</a> / 相噪转 RMS 抖动</nav>
+<header class="hero">
+<div class="kicker">工程工具 · 相位噪声 → 时间抖动</div>
+<h1>相位噪声转 RMS 时间抖动计算器与算例</h1>
+<p class="lead">在 10 GHz 载频、1 kHz 至 1 MHz 内单边带相噪恒为 −100 dBc/Hz 时，RMS 相位抖动为 <strong>0.0141351 rad</strong>，RMS 时间抖动为 <strong>224.97 fs（0.225 ps）</strong>。本页给出公式、算法假设与验证数据，并提供仅在浏览器本地运行的计算器。</p>
+</header>
+<section id="result"><h2><span>01</span>直接结论与算例<button type="button" class="copy-link" data-copy-link="result" aria-label="复制章节链接">#</button></h2>
+
+<p>采用小相位噪声近似与对称边带假设，<i>f</i><sub>0</sub> = 10 GHz、1 kHz ≤ <i>f</i> ≤ 1 MHz 内单边带相噪密度 <i>L</i>(<i>f</i>) = −100 dBc/Hz 时：</p>
+<div class="tbl"><table>
+<tr><th>输入 / 输出</th><th>数值</th><th>依据</th></tr>
+<tr><td>载频 <i>f</i><sub>0</sub></td><td>10 GHz（10<sup>10</sup> Hz）</td><td>合成验证算例，非产品实测值</td></tr>
+<tr><td>单边带相噪 <i>L</i>(<i>f</i>)</td><td>−100 dBc/Hz = 10<sup>−10</sup> /Hz</td><td>1 kHz 至 1 MHz 平坦</td></tr>
+<tr><td>积分区间</td><td>[1,000 Hz, 1,000,000 Hz]</td><td>正频偏；未计离散杂散</td></tr>
+<tr><td>积分面积</td><td>10<sup>−10</sup> × (10<sup>6</sup> − 10<sup>3</sup>) = 9.99×10<sup>−5</sup></td><td>线性频偏与线性功率比密度</td></tr>
+<tr><td>RMS 相位抖动 σ<sub>φ</sub></td><td>√(2 × 9.99×10<sup>−5</sup>) = <strong>0.0141351 rad</strong></td><td>系数 2 来自对称双边带</td></tr>
+<tr><td>RMS 时间抖动 σ<sub>t</sub></td><td>0.0141351 / (2π × 10<sup>10</sup>) = <strong>224.97 fs</strong>（0.225 ps）</td><td>σ<sub>t</sub> = σ<sub>φ</sub> / (2π<i>f</i><sub>0</sub>)</td></tr>
+<tr><td>同一曲线改为 5 GHz</td><td><strong>449.93 fs</strong>（σ<sub>φ</sub> 不变）</td><td>时间抖动按 1/<i>f</i><sub>0</sub> 缩放</td></tr>
+</table></div>
+<p class="note">这两行数据仅为<strong>合成验证数据</strong>，用于核算计算过程，不是 DRO 或 PLDRO 的实测曲线。横向比较抖动结果前，必须注明积分区间以及是否计入离散杂散。<a href="https://www.analog.com/media/cn/training-seminars/tutorials/mt-008_cn.pdf">[ADI MT-008 中文版，Rev. A，10/08，第 3–4 页]</a></p>
+</section>
+<section id="method"><h2><span>02</span>公式与算法假设<button type="button" class="copy-link" data-copy-link="method" aria-label="复制章节链接">#</button></h2>
+
+<div class="eq">sigma_phi = sqrt( 2 * integral_[f1..f2] 10^(L(f)/10) df )   [rad]
+sigma_t   = sigma_phi / (2 * pi * f0)                              [s]</div>
+<ul>
+<li><i>L</i>(<i>f</i>) 为正频偏 <i>f</i>（Hz）处单边带相噪（dBc/Hz），<i>f</i><sub>0</sub> 为载频（Hz）。积分前应先把 dBc/Hz 换成线性功率比密度，<strong>不可直接对 dB 积分</strong>。</li>
+<li>系数 2 来自小相位噪声近似下的上下对称边带；积分区间为给定的正频偏范围 [<i>f</i><sub>1</sub>, <i>f</i><sub>2</sub>]。</li>
+<li>算法：相邻数据点之间在<em>线性频偏</em>与<em>线性功率比密度</em>上做梯形积分。相噪曲线陡峭或弯曲时，稀疏采样会引入积分误差，应在斜率变化处补点；本实现不做对数频率插值。</li>
+<li>离散杂散（参考杂散、谐波、电源谱线）默认不计入，需另行验收。<a href="https://www.nardamiteq.com/docs/D296.PDF">[Narda-MITEQ D-296]</a></li>
+</ul>
+</section>
+<section id="calc"><h2><span>03</span>交互式计算器（仅浏览器本地）<button type="button" class="copy-link" data-copy-link="calc" aria-label="复制章节链接">#</button></h2>
+
+<p>输入载频与至少两行 <code>频偏_Hz, L_dBc/Hz</code>。乱序行会先排序并显示最终积分区间；非正载频、非正频偏、重复频偏、非数值、超出区间及有效点不足两行均会报错。输入不上传。</p>
+<div class="calc" id="tc-calc">
+<div class="fields">
+<label>载频 f<sub>0</sub>（GHz）<input id="tc-f0" type="number" step="any" value="10"></label>
+<label>下限 f<sub>1</sub>（Hz）<input id="tc-f1" type="number" step="any" value="1000"></label>
+<label>上限 f<sub>2</sub>（Hz）<input id="tc-f2" type="number" step="any" value="1000000"></label>
+</div>
+<label style="font-size:12px;font-weight:700;color:var(--mute)">单边带相噪，每行一点：频偏_Hz, L_dBc/Hz
+<textarea id="tc-data">1000, -100
+1000000, -100</textarea></label>
+<div class="btn-row">
+<button type="button" data-tc-action="compute">计算</button>
+<button type="button" data-tc-action="load-example" class="btn alt">载入示例</button>
+<button type="button" data-tc-action="reset" class="btn alt">重置</button>
+<button type="button" data-tc-action="copy-result" class="btn alt">复制结果</button>
+<button type="button" data-tc-action="copy-conditions" class="btn alt">复制测试条件</button>
+</div>
+<div class="out" id="tc-out" aria-live="polite">积分区间 [1000, 1000000] Hz，已按频偏升序，未计离散杂散；σ_φ = 1.413506e-2 rad；σ_t = 224.967 fs（0.2250 ps）</div>
+<p class="status" id="tc-status" aria-live="polite"></p>
+<p class="hint">与 <a href="/zh#s9">§9 工程资源</a> 的三个计算器共享同一实现。可用 <a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-008.pdf">ADI MT-008</a> 核对。</p>
+</div>
+</section>
+<section id="validation"><h2><span>04</span>验证清单与下一步<button type="button" class="copy-link" data-copy-link="validation" aria-label="复制章节链接">#</button></h2>
+
+<div class="tbl"><table>
+<tr><th>验证项</th><th>预期结果</th><th>目的</th></tr>
+<tr><td>10 GHz，−100 dBc/Hz 平坦，1 kHz–1 MHz</td><td>0.0141351 rad；224.97 fs（±0.1%）</td><td>合成数据算术核对</td></tr>
+<tr><td>5 GHz，同一曲线</td><td>449.93 fs</td><td>1/<i>f</i><sub>0</sub> 缩放核对</td></tr>
+<tr><td>10 GHz × 5 ppm/°C × 20 °C</td><td>1 MHz</td><td>温漂计算器回归</td></tr>
+<tr><td>理想 ×10 倍频</td><td>同一频偏增加 +20 dB</td><td>倍频相噪计算器回归</td></tr>
+<tr><td>f<sub>0</sub> ≤ 0、重复频偏、非数值行、不足两点</td><td>明确报错、不出结果</td><td>输入校验</td></tr>
+</table></div>
+<div class="btn-row"><a class="btn" href="/zh/10ghz-dro">10 GHz ±100 kHz 预算算例</a><a class="btn alt" href="/zh#s9">手册计算器与询价模板</a><a class="btn alt" href="/zh#s8">测量与验收</a></div>
+</section>
+<section id="sources"><h2><span>05</span>参考资料<button type="button" class="copy-link" data-copy-link="sources" aria-label="复制章节链接">#</button></h2>
+
+<ul>
+<li>Walt Kester，<a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-008.pdf">MT-008: Converting Oscillator Phase Noise to Time Jitter</a>，Rev. A，10/08，Analog Devices，第 3–4 页（式 2–3）；<a href="https://www.analog.com/media/cn/training-seminars/tutorials/mt-008_cn.pdf">中文版</a>。</li>
+<li>Analog Devices，<a href="https://www.analog.com/en/resources/analog-dialogue/articles/phase-locked-loop-pll-fundamentals.html">PLL Fundamentals</a>。</li>
+<li>Narda-MITEQ，<a href="https://www.nardamiteq.com/docs/D296.PDF">PLDRO 数据手册 D-296</a>（相噪曲线与测试条件要求）；<a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">DRO Series 目录 C-38</a>。</li>
+<li>主手册：<a href="/zh#s9">§9 工程资源</a> 与 <a href="/zh#s8">§8 测量与验收</a>。</li>
+</ul>
+</section>
+<footer>微波介质谐振器与低相噪频率源选型指南 · 更新 2026-12-24 · 内容综合自上述公开资料，保证值请以现行数据手册版本为准 · <a href="mailto:quanpute@gmail.com" data-contact-open>联系询价</a></footer>
+</main>
+</div>
+<button class="contact-fab" type="button" id="contact-open" aria-label="联系我" title="联系我">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="关闭">×</button>
+<h2 id="contact-title">联系我</h2>
+<p class="contact-intro">请说明您的需求。提交后会调用本机邮件客户端并填好内容——本页面不会发送任何数据。</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>姓名<input name="name" type="text" required autocomplete="name"></label>
+<label>回信邮箱<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>主题<select name="topic"><option>器件选型</option><option>定制 / 询价</option><option>合作</option><option>其他</option></select></label>
+<label>需求说明<textarea name="message" required placeholder="频率、功率、相噪、工作温区、数量…"></textarea></label>
+<button type="submit">打开邮件客户端</button>
+</form>
+<p class="contact-fallback">若没有反应，请直接发送邮件至 <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>.</p>
+</div>
+</div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

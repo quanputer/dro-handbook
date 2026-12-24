@@ -11,10 +11,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>介质谐振器与低相噪频率源选型指南 — 技术手册</title>
-<link rel="alternate" hreflang="en" href="index.html">
-<link rel="alternate" hreflang="zh-CN" href="zh.html">
-<link rel="alternate" hreflang="x-default" href="index.html">
+<title>DRO 与 PLDRO 选型手册｜介质谐振器、相位噪声与抖动计算</title>
+<meta name="description" content="根据同步要求和频率预算选择自由振荡或锁相 DRO。用 10 GHz 本振算例核对温漂，并将单边带相噪曲线换算为 RMS 时间抖动。">
+<link rel="canonical" href="https://lowphasenoise.shop/zh">
+<link rel="alternate" hreflang="en" href="https://lowphasenoise.shop/">
+<link rel="alternate" hreflang="zh-CN" href="https://lowphasenoise.shop/zh">
+<link rel="alternate" hreflang="x-default" href="https://lowphasenoise.shop/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"微波介质谐振器与低相噪频率源选型指南","url":"https://lowphasenoise.shop/zh","inLanguage":"zh-CN","alternateName":"DRO 与 PLDRO 选型手册"}</script>
 <meta name="theme-color" content="#1d232b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -67,6 +70,10 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 .calc button:hover{background:var(--ink)}
 .calc .out{font:500 14px/1.7 "JetBrains Mono",monospace;background:var(--code);border-radius:6px;padding:9px 12px;margin-top:10px;white-space:pre-wrap}
 .calc .hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+.crumbs{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}
+.copy-link{font:500 11px "JetBrains Mono",monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;color:var(--mute);padding:2px 7px;cursor:pointer;margin-left:8px}.copy-link:hover{color:var(--acc)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px}.btn.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line)}.btn:hover{opacity:.9}
+.status{font-size:12px;color:var(--acc2);margin:6px 0 0;min-height:1em}
 .contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
 .contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
 .contact-fab svg{width:21px;height:21px;display:block}
@@ -94,7 +101,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <div class="wrap">
 <nav class="toc" aria-label="目录">
 <svg class="site-logo" viewBox="0 0 200 62" role="img" aria-label="DR / DRO 选型指南"><rect x="2" y="2" width="196" height="58" rx="10" fill="#fffdf8" stroke="#ddd6c8"/><ellipse cx="34" cy="31" rx="18" ry="12" fill="#efeae0" stroke="#c2410c" stroke-width="2"/><ellipse cx="34" cy="31" rx="10" ry="6" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="62" y="28" fill="#1d232b" font-size="16" font-weight="700" font-family="Noto Serif SC,serif">DR / DRO</text><text x="62" y="47" fill="#5b6470" font-size="10" font-family="JetBrains Mono,monospace">SELECTION HANDBOOK</text></svg>
-<div class="lang-switch" role="group" aria-label="Language"><a href="index.html" lang="en">EN</a><a class="active" href="zh.html" lang="zh-CN" aria-current="page">中文</a></div><b>目录</b>
+<div class="lang-switch" role="group" aria-label="Language"><a href="/" lang="en">EN</a><a class="active" href="/zh" lang="zh-CN" aria-current="page">中文</a></div><b>目录</b>
 <ol>
 <li><a href="#s1">总览与两个入口</a></li>
 <li><a href="#s2">历史与物理基础</a>
@@ -130,6 +137,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <div class="card"><h4>入口 C：PLDRO 专区</h4><p>适合既需要固定微波载波，又要锁到外部基准或与其他设备共用频率基准的系统。除相噪外，还要检查基准输入条件、锁定时间、失锁行为和相位重复性。<a href="https://www.nardamiteq.com/docs/D296.PDF">[Narda-MITEQ D-296]</a></p></div>
 </div>
 <p class="note">网站首屏建议用「选无源 DR」与「选微波源」两个按钮分别进入两条路径，不让用户先读完原理。参数表中把<strong>典型值</strong>、<strong>保证值</strong>、<strong>测试条件</strong>、<strong>数据手册版本</strong>做成独立字段，尤其不要把产品系列的覆盖范围当成单台设备的调谐范围。<a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></p>
+<div class="btn-row"><a class="btn" href="/zh/phase-noise-calculator">相噪转 RMS 抖动计算器</a><a class="btn alt" href="/zh/dro-vs-pldro">自由振荡 DRO 与 PLDRO 选型</a><a class="btn alt" href="/zh/10ghz-dro">10 GHz ±100 kHz 预算</a></div>
 <h3>网站目录与手册章节对照</h3>
 <div class="tbl"><table>
 <tr><th>章节 / 页面</th><th>主题</th><th>读者在这里解决什么问题</th></tr>
@@ -193,6 +201,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 <tr><td>PLDRO</td><td>需要固定微波输出、外基准同步或更高长期频率稳定性</td><td>环路内外由不同噪声源主导；还要验收参考杂散、锁定状态和失锁恢复。<a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></td></tr>
 <tr><td>可编程 PLL/VCO 合成器</td><td>需要多频点、扫频、跳频或快速切换</td><td>要在完整频段比较相噪、杂散和稳定时间，不能用某个最佳频点代表全频段。<a href="https://www.analog.com/en/resources/analog-dialogue/articles/phase-locked-loop-pll-fundamentals.html">[Analog Devices]</a></td></tr>
 </table></div>
+<p>完整的环路带宽噪声、杂散、失锁告警与重锁验收对比见专题 <a href="/zh/dro-vs-pldro">自由振荡 DRO 与锁相 PLDRO 如何选型</a>。</p>
 <figure>
 <svg viewBox="0 0 640 140" role="img" aria-label="PLDRO 框图：外部参考进入鉴相器与环路滤波器，控制电调 DRO，输出经缓冲或倍频，并含反馈支路"><rect x="1" y="1" width="638" height="138" rx="8" fill="none" stroke="#ddd6c8"/><rect x="20" y="46" width="92" height="44" rx="6" fill="#efeae0" stroke="#1d232b"/><text x="66" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">外部基准</text><text x="66" y="81" text-anchor="middle" fill="#5b6470" font-size="10">5–200 MHz</text><rect x="150" y="46" width="92" height="44" rx="6" fill="#fffdf8" stroke="#0f766e"/><text x="196" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">鉴相器</text><text x="196" y="81" text-anchor="middle" fill="#5b6470" font-size="10">+ 分频器</text><rect x="280" y="46" width="92" height="44" rx="6" fill="#fffdf8" stroke="#0f766e"/><text x="326" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">环路滤波器</text><rect x="410" y="46" width="96" height="44" rx="6" fill="#efeae0" stroke="#c2410c" stroke-width="2"/><text x="458" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">DRO / DR</text><text x="458" y="81" text-anchor="middle" fill="#5b6470" font-size="10">电调端</text><rect x="544" y="46" width="78" height="44" rx="6" fill="#fffdf8" stroke="#1d232b"/><text x="583" y="65" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">缓冲 /</text><text x="583" y="81" text-anchor="middle" fill="#1d232b" font-size="12" font-weight="700">×N 输出</text><path d="M112 68 H150 M242 68 H280 M372 68 H410 M506 68 H544" stroke="#1d232b" stroke-width="2"/><path d="M583 90 V120 H196 V90" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/><text x="390" y="117" text-anchor="middle" fill="#0f766e" font-size="11" font-family="JetBrains Mono,monospace">反馈 / 分频</text></svg>
 <figcaption>图 2. PLDRO 是置于锁相环内的 DRO：环内噪声主要由参考源与锁相环电路主导，环外由振荡器本身主导；输出缓冲器与倍频器还会引入附加噪声和杂散。<a href="https://www.nardamiteq.com/docs/D296.PDF">[Narda-MITEQ D-296]</a></figcaption>
@@ -241,6 +250,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 <p>实际采购要留余量，并要求<strong>全温最大频差保证</strong>。若系统本就有公共 10 MHz 基准，直接把外参考 PLDRO 纳入比较，再验证相噪和重锁表现。<a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a></p>
 <p>功率预算：若后级需要 +10 dBm，本振模块与后级之间最坏损耗为 3 dB，则最低输出功率应写为：</p>
 <div class="eq">P_out,min = +10 dBm + 3 dB = +13 dBm（全工作温区、指定电源、50 Ω 下的保证值；系统额外余量另行计入）</div>
+<p>完整推导与假设的最坏情况误差分配见 <a href="/zh/10ghz-dro">10 GHz 本振如何满足 ±100 kHz 频率预算</a>。</p>
 </section>
 
 <section id="s7"><h2><span>07</span>器件与供应商：首版可录入的产品条目</h2>
@@ -276,6 +286,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 </section>
 
 <section id="s9"><h2><span>09</span>工程资源：计算器与询价模板</h2>
+<p>需要可引用的独立页面与 −100 dBc/Hz 平坦相噪算例，请访问 <a href="/zh/phase-noise-calculator">相位噪声转 RMS 时间抖动计算器与算例</a>。下方三个计算器共享同一浏览器端实现，输入不上传。</p>
 <h3>9.1 三个轻量计算器</h3>
 <div class="calc" id="calc-drift">
 <h4>A. 线性温漂估算</h4>
@@ -312,7 +323,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 100000, -125
 1000000, -140</textarea></label>
 <button type="button" data-calc="int">积分</button>
-<div class="out" id="it-out" aria-live="polite">积分区间 [1000, 1000000] Hz，未计离散杂散；σ_φ = 2.039e-3 rad；σ_t = 0.032 fs</div>
+<div class="out" id="it-out" aria-live="polite">积分区间 [1000, 1000000] Hz，未计离散杂散；σ_φ = 2.039e-3 rad；σ_t = 32.454 fs（0.0325 ps）</div>
 <p class="hint">小相位噪声近似：σ<sub>φ</sub> = sqrt(2 · ∫<sub>f1</sub><sup>f2</sup> 10<sup>L(f)/10</sup> df)，σ<sub>t</sub> = σ<sub>φ</sub> / (2π f<sub>0</sub>)；在线性频偏上用梯形积分。结果必须显示积分区间，并注明是否计入离散杂散，避免不同积分口径的结果被横向排名。<a href="https://www.analog.com/en/resources/analog-dialogue/articles/phase-locked-loop-pll-fundamentals.html">[Analog Devices]</a></p>
 </div>
 <h3>9.2 可直接复制的询价模板</h3>
@@ -394,64 +405,6 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 <p class="contact-fallback">若没有反应，请直接发送邮件至 <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>。</p>
 </div>
 </div>
-<script>
-(function(){
-  var btn=document.getElementById('contact-open'),modal=document.getElementById('contact-modal'),form=document.getElementById('contact-form');
-  if(btn&&modal&&form){
-    function show(){modal.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){var f=form.querySelector('[name=name]');if(f)f.focus()},0)}
-    function hide(){modal.hidden=true;document.body.style.overflow=''}
-    btn.addEventListener('click',show);
-    Array.prototype.forEach.call(document.querySelectorAll('[data-contact-open]'),function(el){el.addEventListener('click',function(e){e.preventDefault();show()})});
-    Array.prototype.forEach.call(modal.querySelectorAll('[data-contact-close]'),function(el){el.addEventListener('click',hide)});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)hide()});
-    form.addEventListener('submit',function(e){
-      e.preventDefault();
-      var fd=new FormData(form),
-          name=(fd.get('name')||'').toString().trim(),
-          email=(fd.get('email')||'').toString().trim(),
-          topic=(fd.get('topic')||'').toString().trim(),
-          msg=(fd.get('message')||'').toString().trim(),
-          nl=String.fromCharCode(10),
-          body=['姓名：'+name,'回信邮箱：'+(email||'(未提供)'),'主题：'+topic,'','需求说明：','',msg].join(nl),
-          subject='[DR/DRO 选型指南] '+topic+(name?' — '+name:'');
-      window.location.href='mailto:'+form.getAttribute('data-email')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-      hide();
-    });
-  }
-  function fmt(x){return x.toFixed(x<1?6:3)}
-  Array.prototype.forEach.call(document.querySelectorAll('[data-calc]'),function(b){
-    b.addEventListener('click',function(){
-      var kind=b.getAttribute('data-calc');
-      if(kind==='drift'){
-        var f=+document.getElementById('dr-f').value,tc=+document.getElementById('dr-tc').value,dt=+document.getElementById('dr-dt').value;
-        if(!isFinite(f)||!isFinite(tc)||!isFinite(dt)){document.getElementById('dr-out').textContent='输入无效';return}
-        var dHz=f*1e9*tc*1e-6*dt;
-        document.getElementById('dr-out').textContent='Δf = '+fmt(dHz/1e6)+' MHz（'+fmt(dHz/1e3)+' kHz）线性估算；非全温保证频差';
-      }else if(kind==='mult'){
-        var fin=+document.getElementById('ml-fin').value,N=+document.getElementById('ml-n').value,L=+document.getElementById('ml-l').value;
-        if(!isFinite(fin)||!isFinite(N)||N<=0||!isFinite(L)){document.getElementById('ml-out').textContent='输入无效（N 必须 > 0）';return}
-        var d=20*Math.log10(N);
-        document.getElementById('ml-out').textContent='20*log10('+N+') = +'+d.toFixed(2)+' dB；理想 L_out = '+(L+d).toFixed(2)+' dBc/Hz，f_out = '+(fin*N)+' GHz';
-      }else if(kind==='int'){
-        var f0=+document.getElementById('it-f0').value,f1=+document.getElementById('it-f1').value,f2=+document.getElementById('it-f2').value;
-        var lines=document.getElementById('it-data').value.split(/\r?\n/),pts=[];
-        lines.forEach(function(ln){
-          var p=ln.split(/[,\s]+/).filter(Boolean),o=parseFloat(p[0]),l=parseFloat(p[1]);
-          if(isFinite(o)&&isFinite(l)&&o>0&&o>=f1&&o<=f2)pts.push([o,l]);
-        });
-        pts.sort(function(a,b){return a[0]-b[0]});
-        if(pts.length<2||!(f0>0)||!(f2>f1)){document.getElementById('it-out').textContent='请在 [f1, f2] 内输入至少两个有效点，且 f0 > 0。';return}
-        var iarea=0;
-        for(var i=1;i<pts.length;i++){
-          var dx=pts[i][0]-pts[i-1][0];
-          iarea+=0.5*(Math.pow(10,pts[i-1][1]/10)+Math.pow(10,pts[i][1]/10))*dx;
-        }
-        var phi=Math.sqrt(2*iarea),t=phi/(2*Math.PI*f0*1e9);
-        document.getElementById('it-out').textContent='积分区间 ['+f1+', '+f2+'] Hz，未计离散杂散；σ_φ = '+phi.toExponential(3)+' rad；σ_t = '+(t*1e12).toFixed(3)+' fs';
-      }
-    });
-  });
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

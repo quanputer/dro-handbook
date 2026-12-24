@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- Static topic page generated from deploy/routes.json; layout follows template.html -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 GHz DRO Selection: Can You Meet ±100 kHz? | DRO Handbook</title>
+<meta name="description" content="A 10 GHz ±100 kHz budget is ±10 ppm. With a 20 °C excursion, drift alone allows 0.5 ppm/°C; see the assumed worst-case budget and RFQ checklist.">
+<link rel="canonical" href="https://lowphasenoise.shop/10ghz-dro">
+<link rel="alternate" hreflang="en" href="https://lowphasenoise.shop/10ghz-dro">
+<link rel="alternate" hreflang="zh-CN" href="https://lowphasenoise.shop/zh/10ghz-dro">
+<link rel="alternate" hreflang="x-default" href="https://lowphasenoise.shop/10ghz-dro">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lowphasenoise.shop/"},{"@type":"ListItem","position":2,"name":"10 GHz DRO Selection: Can You Meet ±100 kHz?","item":"https://lowphasenoise.shop/10ghz-dro"}]},{"@type":"Article","headline":"10 GHz DRO Selection: Can You Meet ±100 kHz?","description":"A 10 GHz ±100 kHz budget is ±10 ppm. With a 20 °C excursion, drift alone allows 0.5 ppm/°C; see the assumed worst-case budget and RFQ checklist.","inLanguage":"en","dateModified":"2026-12-24","author":{"@type":"Organization","name":"DR / DRO Selection Handbook"},"publisher":{"@type":"Organization","name":"DR / DRO Selection Handbook"},"mainEntityOfPage":"https://lowphasenoise.shop/10ghz-dro"}]}</script>
+<meta name="theme-color" content="#1d232b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f6f4ef;--surf:#fffdf8;--ink:#1d232b;--mute:#5b6470;--line:#ddd6c8;--acc:#c2410c;--acc2:#0f766e;--code:#efeae0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans SC",system-ui,sans-serif}
+a{color:var(--acc2)}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surf);margin:0 0 16px}
+.lang-switch a{font:500 12px "JetBrains Mono",monospace;text-decoration:none;color:var(--mute);padding:5px 13px;line-height:1.6}
+.lang-switch a:hover{background:var(--code);color:var(--acc)}
+.lang-switch a.active{background:var(--ink);color:#fffdf8}
+.site-logo{display:block;width:100%;max-width:200px;height:auto;margin:0 0 18px}
+h4{margin:26px 0 8px;font-family:"Noto Serif SC",serif;font-size:18px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line)}
+nav.toc b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;margin-bottom:16px}
+nav.toc ol{margin:0;padding-left:20px;font-size:14px}nav.toc li{margin:6px 0}
+nav.toc ol ol{font-size:13px;color:var(--mute)}nav.toc a{color:var(--ink);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+main{padding:40px 48px 80px;min-width:0}
+header.hero{padding:24px 0 32px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--acc);letter-spacing:.08em}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,46px);line-height:1.25;margin:8px 0 12px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:56px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h2 span{font:500 14px "JetBrains Mono",monospace;color:var(--acc);margin-right:10px}
+h3{font-size:18px;margin:28px 0 8px}
+p,li{max-width:76ch}.lead{font-size:18px;color:var(--mute)}
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surf)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--code);font-weight:700}tr:last-child td{border-bottom:0}
+.note{background:var(--surf);border-left:3px solid var(--acc);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.eq{font-family:"JetBrains Mono",monospace;background:var(--code);padding:12px 16px;border-radius:8px;overflow-x:auto;margin:12px 0;font-size:14px}
+pre.eq{white-space:pre;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h4{margin:0 0 6px;font-size:16px}.card p{margin:0;font-size:14px;color:var(--mute)}
+figure{margin:20px 0;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}svg{max-width:100%;height:auto;display:block}
+ol.steps li{margin:8px 0}
+footer{margin-top:64px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}}
+.calc{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.calc h4{margin:0 0 10px;font-size:16px}
+.calc .fields{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.calc label{display:grid;gap:3px;font-size:12px;font-weight:700;color:var(--mute)}
+.calc input,.calc textarea{font:14px/1.5 "JetBrains Mono",monospace;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-width:110px}
+.calc textarea{width:100%;min-height:86px;resize:vertical;margin-top:8px}
+.calc button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font:700 13px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.calc button:hover{background:var(--ink)}
+.calc .out{font:500 14px/1.7 "JetBrains Mono",monospace;background:var(--code);border-radius:6px;padding:9px 12px;margin-top:10px;white-space:pre-wrap}
+.calc .hint{font-size:12px;color:var(--mute);margin:8px 0 0}
+.crumbs{font:500 12px "JetBrains Mono",monospace;color:var(--mute);margin:0 0 14px}.crumbs a{text-decoration:none}
+.copy-link{font:500 11px "JetBrains Mono",monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;color:var(--mute);padding:2px 7px;cursor:pointer;margin-left:8px}.copy-link:hover{color:var(--acc)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px}.btn.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line)}.btn:hover{opacity:.9}
+.status{font-size:12px;color:var(--acc2);margin:6px 0 0;min-height:1em}
+.contact-fab{position:fixed;top:18px;right:18px;z-index:50;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--ink);color:#fffdf8;cursor:pointer;box-shadow:0 4px 16px rgba(29,35,43,.22);transition:transform .15s,background .15s}
+.contact-fab:hover{background:var(--acc);transform:translateY(-2px)}
+.contact-fab svg{width:21px;height:21px;display:block}
+.contact-fab:focus-visible,.contact-close:focus-visible,.contact-form button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.contact-modal[hidden]{display:none}
+.contact-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.contact-backdrop{position:absolute;inset:0;background:rgba(29,35,43,.45)}
+.contact-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 18px 60px rgba(29,35,43,.28)}
+.contact-card h2{margin:0 0 6px;padding:0;border:0;font-size:22px}
+.contact-intro{margin:0 0 16px;font-size:14px;color:var(--mute)}
+.contact-close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--mute);font-size:26px;line-height:1;cursor:pointer}
+.contact-close:hover{color:var(--acc)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.contact-form textarea{min-height:130px;resize:vertical}
+.contact-form button{justify-self:start;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:700 14px "Noto Sans SC",system-ui,sans-serif;cursor:pointer}
+.contact-form button:hover{background:var(--ink)}
+.contact-fallback{font-size:12px;color:var(--mute);margin:14px 0 0}
+.contact-link{cursor:pointer}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+<svg class="site-logo" viewBox="0 0 200 62" role="img" aria-label="DR / DRO Handbook"><rect x="2" y="2" width="196" height="58" rx="10" fill="#fffdf8" stroke="#ddd6c8"/><ellipse cx="34" cy="31" rx="18" ry="12" fill="#efeae0" stroke="#c2410c" stroke-width="2"/><ellipse cx="34" cy="31" rx="10" ry="6" fill="none" stroke="#0f766e" stroke-width="1.5"/><text x="62" y="28" fill="#1d232b" font-size="16" font-weight="700" font-family="Noto Serif SC,serif">DR / DRO</text><text x="62" y="47" fill="#5b6470" font-size="10" font-family="JetBrains Mono,monospace">SELECTION HANDBOOK</text></svg>
+<div class="lang-switch" role="group" aria-label="Language"><a class="active" aria-current="page" href="/10ghz-dro" lang="en">EN</a><a href="/zh/10ghz-dro" lang="zh-CN">中文</a></div><b>Contents</b>
+<ol><li><a href="#result">Quote-ready result</a></li><li><a href="#budget">Assumed worst-case budget</a></li><li><a href="#rfq">RFQ checklist</a></li><li><a href="#sources">Sources</a></li></ol>
+</nav>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#s6c">Selection</a> / 10 GHz ±100 kHz</nav>
+<header class="hero">
+<div class="kicker">WORKED EXAMPLE · 10 GHZ FREQUENCY BUDGET</div>
+<h1>10 GHz DRO Selection: Can You Meet ±100 kHz?</h1>
+<p class="lead">A ±100 kHz budget at 10 GHz is <strong>±10 ppm</strong>. With a maximum 20 °C excursion from calibration and the entire budget assigned to drift, the linear equivalent ceiling is <strong>0.5 ppm/°C</strong>. A catalogue full-temperature <em>average</em> temperature coefficient of 5 ppm/°C cannot demonstrate compliance at any temperature point. <a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">[Narda-MITEQ C-38]</a></p>
+</header>
+<section id="result"><h2><span>01</span>Quote-ready result and unit conversion<button type="button" class="copy-link" data-copy-link="result" aria-label="Copy section link">#</button></h2>
+
+<div class="eq">100 kHz / 10 GHz = 1e-5 = 10 ppm  ->  budget = +/-10 ppm
+10 GHz x 5e-6 /degC x 20 degC = 1 MHz             (10x the +/-100 kHz budget)
+100 kHz / (10 GHz x 20 degC) = 0.5 ppm/degC       (drift-only linear equivalent ceiling)</div>
+<p>The 5 ppm/°C maximum temperature coefficient in the Narda-MITEQ standard DRO catalogue is stated as a full-temperature <strong>average slope</strong>. An average slope cannot guarantee the maximum deviation from the calibrated frequency at an arbitrary temperature inside the range, and the linear estimate above excludes initial accuracy, aging, supply pushing and load pulling. Treat 1 MHz as a screening estimate, not a measured drift guarantee. <a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">[C-38]</a> <a href="https://www.nardamiteq.com/docs/D210B.PDF">[D-210B]</a></p>
+<p>If the system already distributes a common 10 MHz reference, evaluate an externally referenced PLDRO alongside the free-running option, and verify phase noise and re-lock behaviour under the intended reference. <a href="https://www.nardamiteq.com/docs/D296.PDF">[D-296]</a> <a href="/dro-vs-pldro">[Free-running DRO vs PLDRO]</a></p>
+</section>
+<section id="budget"><h2><span>02</span>Assumed worst-case budget (illustrative, not a guarantee)<button type="button" class="copy-link" data-copy-link="budget" aria-label="Copy section link">#</button></h2>
+
+<p>The following allocation is an <strong>engineering assumption</strong> showing how little drift margin remains once other error terms are reserved; no supplier data are implied.</p>
+<div class="tbl"><table>
+<tr><th>Error term</th><th>Assumed allocation</th><th>Notes / what to verify</th></tr>
+<tr><td>Initial frequency accuracy</td><td>20 kHz</td><td>State calibration temperature and warm-up time <a href="https://www.nardamiteq.com/docs/D210B.PDF">[D-210B]</a></td></tr>
+<tr><td>Aging</td><td>10 kHz</td><td>State time interval and pre-aging / warm-up conditions <a href="https://www.nardamiteq.com/docs/D210B.PDF">[D-210B]</a></td></tr>
+<tr><td>Pushing + pulling combined</td><td>10 kHz</td><td>Supply tolerance; VSWR, reflected-phase sweep and peak-to-peak convention <a href="https://www.nardamiteq.com/docs/D210B.PDF">[D-210B]</a></td></tr>
+<tr><td>Temperature drift (remainder)</td><td><strong>60 kHz</strong></td><td>60 kHz / (10 GHz × 20 °C) = <strong>0.3 ppm/°C</strong> linear equivalent; check nonlinearity and hysteresis</td></tr>
+<tr><td>Total (worst-case sum)</td><td>100 kHz</td><td>±100 kHz full-temperature requirement</td></tr>
+</table></div>
+<div class="eq">P_out,min = +10 dBm (following stage) + 3 dB (worst-case loss) = +13 dBm
+Guaranteed over the full operating temperature range, at the specified supply and 50 ohm; add extra system margin separately.</div>
+</section>
+<section id="rfq"><h2><span>03</span>What to request in an RFQ<button type="button" class="copy-link" data-copy-link="rfq" aria-label="Copy section link">#</button></h2>
+
+<ol class="steps">
+<li>Full-temperature frequency curve versus temperature (heating and cooling), maximum excursion from the calibrated frequency, warm-up time, and explicit typical-vs-guaranteed flags.</li>
+<li>Reference conditions if PLDRO: reference frequency and level, reference source phase noise, lock alarm, loss-of-lock behaviour and re-lock time.</li>
+<li>Phase noise curve and guaranteed points at 100 Hz, 1 kHz, 10 kHz, 100 kHz and 1 MHz, with measurement noise floor and whether discrete spurs are excluded. Use <a href="/phase-noise-calculator">phase noise → RMS jitter</a> to convert to the time domain.</li>
+<li>Spurs and harmonics separated, with measurement span and RBW; pushing (kHz/V), pulling test conditions, and output power guarantee.</li>
+</ol>
+<div class="btn-row"><a class="btn" href="/#s9">Copy the DRO / PLDRO RFQ template</a><a class="btn alt" href="/dro-vs-pldro">Architecture comparison</a><a class="btn alt" href="/phase-noise-calculator">Phase noise → RMS jitter</a></div>
+</section>
+<section id="sources"><h2><span>04</span>Sources<button type="button" class="copy-link" data-copy-link="sources" aria-label="Copy section link">#</button></h2>
+
+<ul>
+<li>Narda-MITEQ, <a href="https://www.nardamiteq.com/docs/C-38_DRO.PDF">DRO Series catalogue C-38</a> (5 ppm/°C maximum full-temperature average temperature coefficient; series 2.4–40 GHz; standard minimum output +11/+13 dBm by band).</li>
+<li>Narda-MITEQ, <a href="https://www.nardamiteq.com/docs/D210B.PDF">D-210B</a> (temperature drift, initial accuracy, aging, pushing and pulling definitions) and <a href="https://www.nardamiteq.com/docs/D296.PDF">D-296</a> (PLDRO reference and phase-noise acceptance).</li>
+<li>Main handbook: <a href="/#s6c">§6.3 Worked 10 GHz example</a>, <a href="/#s8">§8 Measurement &amp; acceptance</a>, <a href="/#s9">§9 RFQ templates</a>.</li>
+</ul>
+</section>
+<footer>DR / DRO Selection Handbook · Updated 2026-12-24 · Synthesised from the cited public sources; verify guaranteed specifications against the current datasheet revision · <a href="mailto:quanpute@gmail.com" data-contact-open>Enquiry</a></footer>
+</main>
+</div>
+<button class="contact-fab" type="button" id="contact-open" aria-label="Contact me" title="Contact me">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+</button>
+<div class="contact-modal" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-title">
+<div class="contact-backdrop" data-contact-close></div>
+<div class="contact-card">
+<button class="contact-close" type="button" data-contact-close aria-label="Close">×</button>
+<h2 id="contact-title">Contact me</h2>
+<p class="contact-intro">Tell me what you need. Submitting opens your email app with the details filled in — nothing is sent from this page.</p>
+<form class="contact-form" id="contact-form" data-email="quanpute@gmail.com">
+<label>Your name<input name="name" type="text" required autocomplete="name"></label>
+<label>Reply-to email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label>Topic<select name="topic"><option>Device selection</option><option>Custom device / quotation</option><option>Collaboration</option><option>Other</option></select></label>
+<label>Requirement<textarea name="message" required placeholder="Frequency, power, phase noise, operating temperature, quantity…"></textarea></label>
+<button type="submit">Open email</button>
+</form>
+<p class="contact-fallback">If nothing happens, email directly at <a href="mailto:quanpute@gmail.com">quanpute@gmail.com</a>.</p>
+</div>
+</div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
