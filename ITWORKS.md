@@ -25,4 +25,5 @@
 - 验证结果：`VALIDATION OK: 8 canonical pages`；`JS OK: phi=0.0141351 t10=224.967fs t5=449.933fs`；`VERIFY OK: 8 pages, anchors, metadata, sitemap/robots/redirects, calculator regressions`。
 - 浏览器验证：本地 `python3 -m http.server 8765` + Chrome headless `--dump-dom` 确认共享 `assets/site.js` 在中英文页面正确渲染（10 GHz 224.967 fs、32.454 fs；中文 224.967 fs），标题与语言正确。Python 简易服务器不支持无扩展名路径，主题页预览使用 `.html` 路径；Cloudflare Pages 提供 pretty URLs。
 - 关键修正：秒→飞秒换算为 ×1e15（非 ×1e12），已同步修正 `assets/site.js` 与首页预渲染结果。
+- 路径修正：中文专题页位于 `/zh/` 深层目录，初版相对 `src="assets/site.js"` 会请求 `/zh/assets/site.js`（404）；已统一改为根相对 `/assets/site.js`（8 页），`tests/verify.py` 增加脚本 src 解析校验。Chrome headless 探针（清空预渲染输出后加载 `/zh/_js_probe.html`）确认 `/assets/site.js` 返回 200 且 JS 正确填充结果。
 - 无 Cloudflare 管理凭据，主机级 301 规则与抓取核查以 `deploy/redirect-rules.md`、`SEO-EXECUTION.md` 交付为待执行项。

@@ -41,7 +41,8 @@ for p in PAGES:
         text = open(os.path.join(ROOT, f), encoding='utf-8').read()
         q = Parser(); q.feed(text); parsed[f] = (text, q)
         check('{{' not in text, f'{f}: unresolved template placeholder')
-        check('<script src="assets/site.js" defer></script>' in text, f'{f}: shared JS not linked')
+        check('<script src="/assets/site.js" defer></script>' in text, f'{f}: shared JS not linked via root-relative path')
+        check(os.path.isfile(os.path.join(ROOT, 'assets/site.js')), 'assets/site.js missing')
         check(f'<link rel="canonical" href="{SITE}{loc["path"]}">' in text, f'{f}: canonical mismatch')
         check(text.count('rel="canonical"') == 1, f'{f}: multiple canonical tags')
         check('<meta name="description" content="' in text, f'{f}: missing description')
@@ -59,6 +60,9 @@ for p in PAGES:
             check('class="crumbs"' in text, f'{f}: missing visible breadcrumbs')
             check('data-copy-link=' in text, f'{f}: missing copy-section-link buttons')
             check('mailto:quanpute@gmail.com' in text, f'{f}: contact email missing')
+        for src in re.findall(r'<script[^>]+src="([^"]+)"', text):
+            if src.startswith('/'):
+                check(os.path.isfile(os.path.join(ROOT, src.lstrip('/'))), f'{f}: unresolved script src {src}')
         for h in q.hrefs:
             if h.startswith('mailto:'): continue
             if h.startswith('http://') or h.startswith('https://'): continue
