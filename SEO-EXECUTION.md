@@ -35,6 +35,7 @@ python3 tests/verify.py # VERIFY OK: 8 pages, anchors, metadata, sitemap/robots/
 
 ## 三、待执行项（需要 Cloudflare / DNS 管理权限或平台操作）
 
+0. **确认部署触发**：推送 `72e929b` 后复测 `https://lowphasenoise.shop/` 仍为旧 `<title>`，`/phase-noise-calculator` 与 `/sitemap.xml` 仍为 404；需确认生产绑定的部署源（GitHub 分支、自动部署或手动部署）并触发一次新部署，随后按下方验收命令复测。
 1. **主机规范化**：`deploy/redirect-rules.md` 中的 `www` 与五个副域名（含各自 `www`）及 `workers.dev` 301 规则；特别是五个副域名 `/zh?src=qa` 目前 404，需由 GoDaddy 或 Cloudflare Redirect Rules / Worker 处理（改仓库代码无法修复未到达 Worker 的请求）。
 2. **307 → 301**：当前 `/index.html`、`/zh.html`、`/zh/` 返回 307；`_redirects` 已声明 301，上线后若平台默认 307 仍生效，需用 Cloudflare Redirect Rules 301 覆盖。
 3. **站点地图与 robots 生效**：确认 `/sitemap.xml` 返回 200（当前 404），并确认对外 `/robots.txt` 合并后的最终内容含 `Sitemap: https://lowphasenoise.shop/sitemap.xml`。
