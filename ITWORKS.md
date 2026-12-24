@@ -27,4 +27,4 @@
 - 关键修正：秒→飞秒换算为 ×1e15（非 ×1e12），已同步修正 `assets/site.js` 与首页预渲染结果。
 - 路径修正：中文专题页位于 `/zh/` 深层目录，初版相对 `src="assets/site.js"` 会请求 `/zh/assets/site.js`（404）；已统一改为根相对 `/assets/site.js`（8 页），`tests/verify.py` 增加脚本 src 解析校验。Chrome headless 探针（清空预渲染输出后加载 `/zh/_js_probe.html`）确认 `/assets/site.js` 返回 200 且 JS 正确填充结果。
 - 无 Cloudflare 管理凭据，主机级 301 规则与抓取核查以 `deploy/redirect-rules.md`、`SEO-EXECUTION.md` 交付为待执行项。
-- 推送 `72e929b` 后线上复测：主站仍返回旧 title，`/phase-noise-calculator` 与 `/sitemap.xml` 仍 404，说明生产尚未部署新提交；已写入 `SEO-EXECUTION.md` 待执行项第 0 条（确认部署绑定并触发部署）。
+- 推送 `72e929b` / `f25d032` 后线上复测（`curl --retry 3 --retry-all-errors`，含 `?cb=` 缓存绕过）：`git ls-remote origin refs/heads/main` 为 `f25d032`，但 `lowphasenoise.shop` 与 `dro-handbook.quanpute.workers.dev` 仍返回旧 title，`/phase-noise-calculator` 与 `/sitemap.xml` 仍 404，`/index.html`、`/zh.html`、`/zh/` 仍 307，`www` 仍 200 未跳转，五个副域名 `/zh?src=qa` 仍 404。结论：GitHub 已更新但 Cloudflare 生产尚未部署新提交，需确认部署绑定并触发部署；期间出现偶发 connection reset / timeout。
