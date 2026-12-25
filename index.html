@@ -96,6 +96,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 .contact-link{cursor:pointer}
 </style>
 
+<link rel="stylesheet" href="/assets/lab.css">
 </head>
 <body>
 <div class="wrap">
@@ -127,6 +128,17 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <h1>Dielectric Resonators &amp; Low-Phase-Noise Frequency Sources</h1>
 <p class="lead">A selection handbook that connects ceramic resonator physics to procurable oscillator specifications. Start with a passive DR if you build oscillators or filters; start with a DRO if you need a powered microwave source; move to a PLDRO when the output must lock to an external reference.</p>
 </header>
+<div class="lab stage" id="principle">
+<div class="eyebrow">10 GHz · PLL / PRINCIPLE</div>
+<h2>How does a DRO lock to a reference?</h2>
+<div class="actions"><button id="free" aria-pressed="false">DRO</button><button id="locked" aria-pressed="true">PLDRO</button></div>
+<div id="loop"><svg viewBox="0 0 600 156" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="ref" d="M154 27H220l-9 -5m9 5l-9 5M300 50V103l-6 -7m6 7l6 -7M225 129H166l9 -5m-9 5l9 5M82 106V76H258V55l-6 9m6 -9l6 9"/>
+<path d="M380 121H440l-9 -5m9 5l-9 5M440 140H380l9 -5m-9 5l9 5M350 106V76H518V50l-6 9m6 -9l6 9"/></svg><b class="ref">100 MHz</b><b class="ref">Phase detector + filter</b><b class="">10 GHz</b><b class="ref">Divide by 100</b><b class="">Oscillator</b><b class="">Resonator</b></div>
+<p id="explain">The resonator selects the frequency. The phase detector compares the divided output with the reference.</p>
+<p>Signal paths only. Animation speed does not indicate lock time.</p>
+<div class="actions"><button id="play">Pause</button><button id="step">Step</button><a href="/phase-noise-calculator#lab">Check phase noise &amp; jitter →</a></div>
+</div>
 
 <section id="s1"><h2><span>01</span>Overview and two entry points</h2>
 <p>A <strong>dielectric resonator (DR)</strong> is a piece of nonconductive, polarizable material—usually a high-permittivity, low-loss ceramic "puck"—designed to resonate at radio, microwave, and millimetre-wave frequencies. Microwaves are confined by the abrupt change in permittivity at the ceramic surface, bouncing between its sides to form standing waves at the resonant frequencies. It is the dielectric analogue of a hollow metal <a href="https://en.wikipedia.org/wiki/Cavity_resonator">cavity resonator</a>, reflected by the permittivity step rather than by metal conductivity; at millimetre-wave frequencies, where metal surfaces become lossy reflectors, dielectric resonators are especially useful. <a href="https://en.wikipedia.org/wiki/Dielectric_resonator">[Wikipedia: Dielectric resonator]</a> <a href="https://onlinelibrary.wiley.com/doi/pdf/10.1002/047134608X.W4906">[Wiley]</a></p>
@@ -190,6 +202,7 @@ a = radius (mm), L = length (mm); accuracy ~2% for 0.5 &lt; a/L &lt; 2 and 30 &l
 </section>
 
 <section id="s4"><h2><span>04</span>DRO technology: from free-running to external lock</h2>
+<p><a href="/phase-noise-calculator#lab">Check phase noise &amp; jitter →</a></p>
 <h3 id="s4a">4.1 How a DRO oscillates</h3>
 <p>In a DRO the DR provides frequency selectivity while the active device compensates loss. In a feedback design, loop gain and loop phase must satisfy the oscillation condition near the target frequency; as amplitude grows, circuit nonlinearity establishes steady state. The resulting frequency depends on the <em>installed resonator together with the active circuit</em>, so the bare ceramic's nominal frequency alone cannot determine output frequency. <a href="https://onlinelibrary.wiley.com/doi/pdf/10.1002/047134608X.W4906">[Wiley]</a></p>
 <h3 id="s4b">4.2 Architecture choices</h3>
@@ -226,6 +239,7 @@ a = radius (mm), L = length (mm); accuracy ~2% for 0.5 &lt; a/L &lt; 2 and 30 &l
 </section>
 
 <section id="s6"><h2><span>06</span>Selection guide: from system budget to procurable specification</h2>
+<p><a href="/phase-noise-calculator#lab">Check phase noise &amp; jitter →</a></p>
 <h3 id="s6a">6.1 Choose the architecture first, then screen models</h3>
 <ol class="steps">
 <li>If the part only provides resonance and must not generate a signal on its own, select a <strong>passive DR</strong>; if it must output microwaves when powered, select an <strong>oscillator module</strong>. <a href="https://onlinelibrary.wiley.com/doi/pdf/10.1002/047134608X.W4906">[Wiley]</a></li>
@@ -286,6 +300,7 @@ a = radius (mm), L = length (mm); accuracy ~2% for 0.5 &lt; a/L &lt; 2 and 30 &l
 </section>
 
 <section id="s9"><h2><span>09</span>Engineering resources: calculators and RFQ templates</h2>
+<p><a href="/phase-noise-calculator#lab">Check phase noise &amp; jitter →</a></p>
 <p>For a citable, standalone version with a worked −100 dBc/Hz flat-phase-noise example, use <a href="/phase-noise-calculator">Phase Noise to RMS Jitter Calculator with Worked Example</a>. All three calculators below share the same browser-side implementation; inputs are never uploaded.</p>
 <h3>9.1 Three lightweight calculators</h3>
 <div class="calc" id="calc-drift">
@@ -318,7 +333,7 @@ a = radius (mm), L = length (mm); accuracy ~2% for 0.5 &lt; a/L &lt; 2 and 30 &l
 <label>Upper limit f<sub>2</sub> (Hz)<input id="it-f2" type="number" step="any" value="1000000"></label>
 </div>
 <label style="font-size:12px;font-weight:700;color:var(--mute)">Single-sideband phase-noise points: offset_Hz, L_dBc_per_Hz (one per line)
-<textarea id="it-data">1000, -95
+ · Include both limits<textarea id="it-data">1000, -95
 10000, -110
 100000, -125
 1000000, -140</textarea></label>
@@ -406,5 +421,7 @@ Delivery: lot dispersion data, test report, sample and volume lead time.</pre>
 </div>
 </div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/loop.js" defer></script>
 </body>
 </html>

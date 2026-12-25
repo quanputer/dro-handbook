@@ -5,11 +5,11 @@ workers_dev = true
 
 [build]
 command = """
-python3 tests/verify.py && \
+python3 tests/verify.py && node tests/spectrum.cjs && \
 mkdir -p dist/assets dist/zh && \
 cp index.html zh.html phase-noise-calculator.html dro-vs-pldro.html 10ghz-dro.html _redirects robots.txt sitemap.xml dist/ && \
 cp zh/phase-noise-calculator.html zh/dro-vs-pldro.html zh/10ghz-dro.html dist/zh/ && \
-cp assets/site.js dist/assets/
+cp assets/site.js assets/lab.js assets/lab.css assets/loop.js assets/spectrum.js assets/analyzer.js assets/drift.js dist/assets/
 """
 
 [assets]

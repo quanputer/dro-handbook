@@ -13,8 +13,8 @@
     for (var i = 0; i < lines.length; i++) {
       var ln = lines[i].trim();
       if (!ln) continue;
-      var parts = ln.split(/[,\s;]+/).filter(Boolean);
-      if (parts.length < 2 || !isNum(parts[0]) || !isNum(parts[1])) return { error: 'BAD_POINT', line: i + 1 };
+      var parts = /[,;]/.test(ln) ? ln.split(/[,;]/).map(function (v) { return v.trim(); }) : ln.split(/\s+/);
+      if (parts.length !== 2 || !isNum(parts[0]) || !isNum(parts[1])) return { error: 'BAD_POINT', line: i + 1 };
       var off = Number(parts[0]), l = Number(parts[1]);
       if (!(off > 0)) return { error: 'BAD_POINT', line: i + 1 };
       if (seen[off]) return { error: 'DUPLICATE_OFFSET', line: i + 1, offset: off };
@@ -24,6 +24,7 @@
     }
     if (pts.length < 2) return { error: 'TOO_FEW_POINTS' };
     pts.sort(function (a, b) { return a[0] - b[0]; });
+    if (pts[0][0] !== f1 || pts[pts.length - 1][0] !== f2) return { error: 'MISSING_ENDPOINT' };
     return { points: pts };
   }
 
@@ -37,13 +38,17 @@
     if (!isNum(f1Hz) || !isNum(f2Hz) || !(f1 > 0) || !(f2 > f1)) return { error: 'BAD_LIMITS' };
     var parsed = parsePoints(text, f1, f2);
     if (parsed.error) return { error: parsed.error, line: parsed.line, offset: parsed.offset };
+    if (parsed.points.length > 20000) return { error: 'TOO_MANY_POINTS' };
     var pts = parsed.points, area = 0;
     for (var i = 1; i < pts.length; i++) {
       var dx = pts[i][0] - pts[i - 1][0];
       area += 0.5 * (Math.pow(10, pts[i - 1][1] / 10) + Math.pow(10, pts[i][1] / 10)) * dx;
     }
+    if (!Number.isFinite(2 * area) || area <= 0) return { error: 'BAD_INPUT' };
     var phi = Math.sqrt(2 * area);
-    return { phi: phi, tSec: phi / (2 * Math.PI * f0 * 1e9), f1: f1, f2: f2, points: pts };
+    var seconds = phi / (2 * Math.PI * f0 * 1e9);
+    if (!Number.isFinite(seconds * 1e15) || seconds <= 0) return { error: 'BAD_INPUT' };
+    return { phi: phi, tSec: seconds, f1: f1, f2: f2, points: pts };
   }
 
   function drift(fGHz, ppmPerC, dT) {
@@ -93,6 +98,8 @@
 
   function errMsg(r) {
     switch (r.error) {
+      case 'TOO_MANY_POINTS': return zh ? '最多支持 2 万个点。' : 'Use at most 20,000 points.';
+      case 'MISSING_ENDPOINT': return zh ? '请提供上下限两个频偏点，无法从部分数据计算完整区间。' : 'Include both integration endpoints. Partial coverage cannot represent the full interval.';
       case 'BAD_CARRIER': return MSG.badCarrier;
       case 'BAD_LIMITS': return MSG.badLimits;
       case 'BAD_POINT': return MSG.badPoint.replace('{line}', r.line);
@@ -102,6 +109,7 @@
       default: return MSG.badInput;
     }
   }
+  global.DROCalc.errorMessage = errMsg;
   function fmtSmall(x) { return x.toFixed(x < 1 ? 6 : 3); }
 
   function copyText(text, statusEl) {
@@ -154,6 +162,10 @@
         .replace('{tfs}', (r.tSec * 1e15).toFixed(3)).replace('{tps}', (r.tSec * 1e12).toFixed(4));
       return r;
     }
+    tc.addEventListener('input', function () {
+      outEl.textContent = zh ? '参数已变更，请重新计算。' : 'Inputs changed. Recalculate to refresh.';
+      statusEl.textContent = '';
+    });
     function conditions() {
       return (zh ? '载频 f0 = ' : 'Carrier f0 = ') + document.getElementById('tc-f0').value + ' GHz; ' +
         (zh ? '积分区间' : 'Integration interval') + ' [' + document.getElementById('tc-f1').value + ', ' + document.getElementById('tc-f2').value + '] Hz; ' +
@@ -181,8 +193,7 @@
         } else if (a === 'compute') {
           render();
         } else if (a === 'copy-result') {
-          var r = readForm();
-          if (r.error) { outEl.textContent = errMsg(r); return; }
+          if (!render()) return;
           copyText(outEl.textContent + '\n\n' + conditions() + '\n' + location.href, statusEl);
         } else if (a === 'copy-conditions') {
           copyText(conditions() + '\n' + location.href, statusEl);

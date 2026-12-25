@@ -96,6 +96,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 .contact-link{cursor:pointer}
 </style>
 
+<link rel="stylesheet" href="/assets/lab.css">
 </head>
 <body>
 <div class="wrap">
@@ -127,6 +128,17 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <h1>微波介质谐振器与低相噪频率源选型指南</h1>
 <p class="lead">把陶瓷谐振器的物理参数与可采购的振荡器规格连接起来的技术手册。自研振荡器或滤波器，请从无源 DR 入手；需要通电即输出微波信号，请从 DRO 入手；若输出必须锁定到外部基准，再进入 PLDRO 专区。</p>
 </header>
+<div class="lab stage" id="principle">
+<div class="eyebrow">10 GHz · PLL / 原理演示</div>
+<h2>DRO 如何锁定外部参考源？</h2>
+<div class="actions"><button id="free" aria-pressed="false">DRO</button><button id="locked" aria-pressed="true">PLDRO</button></div>
+<div id="loop"><svg viewBox="0 0 600 156" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+<path class="ref" d="M154 27H220l-9 -5m9 5l-9 5M300 50V103l-6 -7m6 7l6 -7M225 129H166l9 -5m-9 5l9 5M82 106V76H258V55l-6 9m6 -9l6 9"/>
+<path d="M380 121H440l-9 -5m9 5l-9 5M440 140H380l9 -5m-9 5l9 5M350 106V76H518V50l-6 9m6 -9l6 9"/></svg><b class="ref">100 MHz</b><b class="ref">鉴相与滤波</b><b class="">10 GHz</b><b class="ref">分频 ÷100</b><b class="">振荡器</b><b class="">谐振器</b></div>
+<p id="explain">谐振器选频，鉴相器比较分频后的输出与参考信号。</p>
+<p>信号路径示意，动画速度与锁定时间无关。</p>
+<div class="actions"><button id="play">暂停</button><button id="step">单步</button><a href="/zh/phase-noise-calculator#lab">检查相噪与抖动 →</a></div>
+</div>
 
 <section id="s1"><h2><span>01</span>总览与两个入口</h2>
 <p><strong>介质谐振器（DR）</strong>是一块可极化、不导电的介质材料，通常是高介电常数、低损耗的陶瓷「圆片（puck）」，专门用于在射频、微波与毫米波频段充当谐振器。电磁波在陶瓷表面介电常数的突变处被约束，在两侧之间来回反射，于谐振频率形成驻波。它相当于空心金属<a href="https://en.wikipedia.org/wiki/Cavity_resonator">腔体谐振器</a>的介质对应物，靠介电常数跃变而非金属电导率反射；在金属表面损耗变大的毫米波频段，介质谐振器尤其有用。<a href="https://en.wikipedia.org/wiki/Dielectric_resonator">[Wikipedia: Dielectric resonator]</a> <a href="https://onlinelibrary.wiley.com/doi/pdf/10.1002/047134608X.W4906">[Wiley]</a></p>
@@ -190,6 +202,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 </section>
 
 <section id="s4"><h2><span>04</span>DRO 技术：从自由振荡到外参考锁定</h2>
+<p><a href="/zh/phase-noise-calculator#lab">检查相噪与抖动 →</a></p>
 <h3 id="s4a">4.1 起振原理</h3>
 <p>DRO 中，DR 提供频率选择性，有源器件补偿损耗。在反馈式设计中，目标频率附近需满足起振所需的环路增益与相位条件；振幅增大后，电路非线性使振荡进入稳态。因此振荡频率取决于<em>装机谐振器与有源电路的共同作用</em>，不能只靠裸陶瓷的标称频率确定。<a href="https://onlinelibrary.wiley.com/doi/pdf/10.1002/047134608X.W4906">[Wiley]</a></p>
 <h3 id="s4b">4.2 架构对比</h3>
@@ -226,6 +239,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 </section>
 
 <section id="s6"><h2><span>06</span>选型指南：把系统要求变成可验收规格</h2>
+<p><a href="/zh/phase-noise-calculator#lab">检查相噪与抖动 →</a></p>
 <h3 id="s6a">6.1 先选架构，再筛型号</h3>
 <ol class="steps">
 <li>如果采购件只负责谐振、不应自行输出信号，选<strong>无源 DR</strong>；如果需要通电后直接输出微波，选<strong>振荡器模块</strong>。<a href="https://onlinelibrary.wiley.com/doi/pdf/10.1002/047134608X.W4906">[Wiley]</a></li>
@@ -286,6 +300,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 </section>
 
 <section id="s9"><h2><span>09</span>工程资源：计算器与询价模板</h2>
+<p><a href="/zh/phase-noise-calculator#lab">检查相噪与抖动 →</a></p>
 <p>需要可引用的独立页面与 −100 dBc/Hz 平坦相噪算例，请访问 <a href="/zh/phase-noise-calculator">相位噪声转 RMS 时间抖动计算器与算例</a>。下方三个计算器共享同一浏览器端实现，输入不上传。</p>
 <h3>9.1 三个轻量计算器</h3>
 <div class="calc" id="calc-drift">
@@ -318,7 +333,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 <label>积分上限 f<sub>2</sub>（Hz）<input id="it-f2" type="number" step="any" value="1000000"></label>
 </div>
 <label style="font-size:12px;font-weight:700;color:var(--mute)">单边带相噪数据：频偏_Hz, L_dBc/Hz（每行一点）
-<textarea id="it-data">1000, -95
+ · 必须包含两个积分端点<textarea id="it-data">1000, -95
 10000, -110
 100000, -125
 1000000, -140</textarea></label>
@@ -406,5 +421,7 @@ a = 半径（mm），L = 高度（mm）；在 0.5 &lt; a/L &lt; 2 且 30 &lt; ep
 </div>
 </div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/loop.js" defer></script>
 </body>
 </html>

@@ -90,6 +90,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 .contact-link{cursor:pointer}
 
 </style>
+<link rel="stylesheet" href="/assets/lab.css">
 </head>
 <body>
 <div class="wrap">
@@ -103,6 +104,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <header class="hero">
 <div class="kicker">工程工具 · 相位噪声 → 时间抖动</div>
 <h1>相位噪声转 RMS 时间抖动计算器与算例</h1>
+<a href="#lab">相噪分析与 CSV 导入 ↓</a>
 <p class="lead">在 10 GHz 载频、1 kHz 至 1 MHz 内单边带相噪恒为 −100 dBc/Hz 时，RMS 相位抖动为 <strong>0.0141351 rad</strong>，RMS 时间抖动为 <strong>224.97 fs（0.225 ps）</strong>。本页给出公式、算法假设与验证数据，并提供仅在浏览器本地运行的计算器。</p>
 </header>
 <section id="result"><h2><span>01</span>直接结论与算例<button type="button" class="copy-link" data-copy-link="result" aria-label="复制章节链接">#</button></h2>
@@ -134,6 +136,7 @@ sigma_t   = sigma_phi / (2 * pi * f0)                              [s]</div>
 <section id="calc"><h2><span>03</span>交互式计算器（仅浏览器本地）<button type="button" class="copy-link" data-copy-link="calc" aria-label="复制章节链接">#</button></h2>
 
 <p>输入载频与至少两行 <code>频偏_Hz, L_dBc/Hz</code>。乱序行会先排序并显示最终积分区间；非正载频、非正频偏、重复频偏、非数值、超出区间及有效点不足两行均会报错。输入不上传。</p>
+<p>数据须包含两个积分端点。可将此处数据带入下方分析器检查相噪上限。</p>
 <div class="calc" id="tc-calc">
 <div class="fields">
 <label>载频 f<sub>0</sub>（GHz）<input id="tc-f0" type="number" step="any" value="10"></label>
@@ -154,6 +157,58 @@ sigma_t   = sigma_phi / (2 * pi * f0)                              [s]</div>
 <p class="status" id="tc-status" aria-live="polite"></p>
 <p class="hint">与 <a href="/zh#s9">§9 工程资源</a> 的三个计算器共享同一实现。可用 <a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-008.pdf">ADI MT-008</a> 核对。</p>
 </div>
+</section>
+<section class="lab" id="lab">
+<div class="eyebrow">SSB / 相噪分析</div>
+<h2>抖动合格，单点相噪也能达标吗？</h2>
+<p>在 10 GHz 锁相教学示例中，100 Hz 至 1 MHz 积分 RMS 抖动为 44.0 fs，但 10 kHz 处相噪比 −117 dBc/Hz 上限高 9.16 dB。</p>
+<div id="settings">
+<div class="controls">
+<label>数据来源<select id="source"><option value="pll">合成示例 · PLDRO</option><option value="free">合成示例 · DRO</option><option value="input">上方计算器 / CSV</option></select></label>
+<label>抖动预算 / fs<input type="number" id="budget" value="60" min="1e-06" max="1000000000.0" step="any" required></label>
+</div><div id="loop-controls" class="controls">
+<label>环路拐点<output id="corner-value" for="corner"></output><input type="range" id="corner" min="2" max="6" step="0.1" value="4" data-unit=""></label>
+<label>参考相噪变化<output id="shift-value" for="shift"></output><input type="range" id="shift" min="-15" max="15" step="1" value="0" data-unit=" dB"></label></div>
+<details id="import"><summary>导入两列 CSV</summary>
+<p class="small">每行格式为 offset_Hz,ssb_dBc_per_Hz，表头可选，最多 2 万行、1 MB。有效文件将替换上方计算器的频谱和积分上下限，请核对载频。</p>
+<label>CSV<input id="csv" type="file" accept=".csv,text/csv"></label><p id="file-status" role="status"></p></details>
+<details><summary>编辑五个频偏点上限，单位 dBc/Hz</summary>
+<div class="controls"><label>100 Hz<input type="number" id="mask0" value="-72" min="-300" max="0" step="any" required></label><label>1000 Hz<input type="number" id="mask1" value="-95" min="-300" max="0" step="any" required></label><label>10000 Hz<input type="number" id="mask2" value="-117" min="-300" max="0" step="any" required></label><label>100000 Hz<input type="number" id="mask3" value="-137" min="-300" max="0" step="any" required></label><label>1000000 Hz<input type="number" id="mask4" value="-150" min="-300" max="0" step="any" required></label></div></details>
+</div>
+<p class="small" id="source-label"></p>
+<div role="alert" id="analysis-error"></div>
+<div id="analysis">
+<div class="stats" aria-live="polite"><div>积分 RMS 抖动<b id="rms"></b></div><div>最小余量<b id="worst"></b></div></div>
+<strong id="verdict" role="status"></strong>
+<canvas class="chart" id="spectrum" role="img"></canvas>
+<div class="legend"><span>输出相噪</span><span>频偏点上限</span></div>
+<p class="small">对数频偏轴。空心圆表示超标。仅判定五个指定频偏上的原始点，连线只供阅读。采样稀疏会影响积分精度。</p>
+<table><thead><tr><th>频偏</th><th>输出</th><th>上限</th><th>余量 dB</th></tr></thead><tbody id="mask-table"></tbody></table>
+<div class="actions"><button type="button" id="download" class="secondary">导出对比 CSV</button></div>
+<h3>各频段相位方差贡献</h3><div id="bands"></div>
+</div>
+<details><summary>模型说明</summary><p>合成示例将 100 MHz 参考折算至 10 GHz（+40 dB）。参考与自由振荡噪声在线性功率域分别按 H = 1/[1+(f/fc)²] 和 1−H 加权。示例源按对数频偏对 dB 值插值，每十倍频程 200 段。导入数据跳过此模型。积分采用线性频率与线性功率梯形法，不含离散杂散，未建模环路峰化和附加噪声。</p></details>
+<h3>频率预算与架构建议</h3>
+<div class="controls" id="rf-settings">
+<label>同步需求<select id="sync"><option value="yes">必须同步</option><option value="no">无需同步</option></select></label>
+<label>参考源 / MHz<input type="number" id="reference" value="100" min="1e-05" max="1000000000.0" step="any" ></label>
+<label>允许频差 / kHz<input type="number" id="tolerance" value="100" min="1e-05" max="1000000000.0" step="any" required></label>
+<label>其他误差预留 / kHz<input type="number" id="reserved" value="40" min="0" max="1000000000.0" step="any" required></label>
+<label>最大温差 / °C<input type="number" id="excursion" value="20" min="0" max="1000" step="any" required></label>
+<label>输出功率 / dBm<input type="number" id="output-power" value="" min="-200" max="100" step="any" ></label>
+</div><p class="small">温差取相对校准点的最大偏移。参考源要求与上方合成示例独立。</p>
+<p id="architecture" role="status"></p>
+<details id="drift-box"><summary>导入全温频差，比较允许误差</summary>
+<p class="small">单次温扫，使用相对同一标称频率的有符号频差。虚线对应上方允许频差，仅检查实测点。CSV 表头为 <code>temperature_C,error_kHz</code> · 1 MB · 2 至 2 万个采样点</p>
+<label>CSV<input type="file" id="drift-file" accept=".csv,text/csv"></label><div id="drift-error" role="alert"></div>
+<div id="drift-view" hidden><p id="drift-result" role="status"></p>
+<canvas class="chart" role="img" id="drift-chart"></canvas>
+<details><summary>采样数据</summary><p id="samples"></p></details></div></details>
+<details open><summary>工程询价摘要</summary>
+<textarea id="request-text" aria-label="需求摘要" readonly rows="6"></textarea>
+<div class="actions"><button type="button" id="draft">带入询价</button>
+<button type="button" class="secondary" id="copy-request">复制摘要</button><span role="status" id="copy-state"></span></div>
+<p class="small">摘要将追加至可编辑的询价草稿。数据在本机处理，邮件由你自行发送。</p></details>
 </section>
 <section id="validation"><h2><span>04</span>验证清单与下一步<button type="button" class="copy-link" data-copy-link="validation" aria-label="复制章节链接">#</button></h2>
 
@@ -199,5 +254,9 @@ sigma_t   = sigma_phi / (2 * pi * f0)                              [s]</div>
 </div>
 </div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/spectrum.js" defer></script>
+<script src="/assets/analyzer.js" defer></script>
+<script src="/assets/drift.js" defer></script>
 </body>
 </html>

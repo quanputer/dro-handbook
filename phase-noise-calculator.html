@@ -90,6 +90,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 .contact-link{cursor:pointer}
 
 </style>
+<link rel="stylesheet" href="/assets/lab.css">
 </head>
 <body>
 <div class="wrap">
@@ -103,6 +104,7 @@ footer{margin-top:64px;font-size:13px;color:var(--mute)}
 <header class="hero">
 <div class="kicker">ENGINEERING TOOL · PHASE NOISE → RMS JITTER</div>
 <h1>Phase Noise to RMS Jitter Calculator with Worked Example</h1>
+<a href="#lab">Analyze a spectrum or import CSV ↓</a>
 <p class="lead">For a flat −100 dBc/Hz SSB phase-noise floor from 1 kHz to 1 MHz at a 10 GHz carrier, the RMS phase jitter is <strong>0.0141351 rad</strong> and the RMS time jitter is <strong>224.97 fs (0.225 ps)</strong>. This page states the formula, algorithm assumptions and verification data, and provides a local calculator whose inputs stay in your browser.</p>
 </header>
 <section id="result"><h2><span>01</span>Direct answer and worked example<button type="button" class="copy-link" data-copy-link="result" aria-label="Copy section link">#</button></h2>
@@ -134,6 +136,7 @@ sigma_t   = sigma_phi / (2 * pi * f0)                              [s]</div>
 <section id="calc"><h2><span>03</span>Interactive calculator (browser-side only)<button type="button" class="copy-link" data-copy-link="calc" aria-label="Copy section link">#</button></h2>
 
 <p>Enter the carrier and at least two <code>offset_Hz, L_dBc_per_Hz</code> lines. Out-of-order rows are sorted before integration; the final interval is displayed. Invalid carriers, non-positive or duplicate offsets, non-numeric rows, out-of-range points and fewer than two points return an error. Nothing is uploaded.</p>
+<p>Include samples at both integration limits. To check a mask, use these inputs in the analyzer below.</p>
 <div class="calc" id="tc-calc">
 <div class="fields">
 <label>Carrier f<sub>0</sub> (GHz)<input id="tc-f0" type="number" step="any" value="10"></label>
@@ -154,6 +157,58 @@ sigma_t   = sigma_phi / (2 * pi * f0)                              [s]</div>
 <p class="status" id="tc-status" aria-live="polite"></p>
 <p class="hint">Shares the implementation used by the three calculators in <a href="/#s9">§9 Engineering resources</a>. Cross-check with <a href="https://www.analog.com/media/en/training-seminars/tutorials/mt-008.pdf">ADI MT-008</a>.</p>
 </div>
+</section>
+<section class="lab" id="lab">
+<div class="eyebrow">SSB / SPECTRUM ANALYZER</div>
+<h2>Can jitter pass while phase noise fails?</h2>
+<p>In this synthetic 10 GHz PLL example, RMS jitter is 44.0 fs over 100 Hz to 1 MHz. At 10 kHz the output exceeds −117 dBc/Hz by 9.16 dB.</p>
+<div id="settings">
+<div class="controls">
+<label>Spectrum source<select id="source"><option value="pll">Synthetic · PLDRO</option><option value="free">Synthetic · DRO</option><option value="input">Calculator / CSV</option></select></label>
+<label>RMS budget / fs<input type="number" id="budget" value="60" min="1e-06" max="1000000000.0" step="any" required></label>
+</div><div id="loop-controls" class="controls">
+<label>Loop corner<output id="corner-value" for="corner"></output><input type="range" id="corner" min="2" max="6" step="0.1" value="4" data-unit=""></label>
+<label>Reference shift<output id="shift-value" for="shift"></output><input type="range" id="shift" min="-15" max="15" step="1" value="0" data-unit=" dB"></label></div>
+<details id="import"><summary>Import two-column CSV</summary>
+<p class="small">Use offset_Hz,ssb_dBc_per_Hz with an optional header, up to 20,000 rows and 1 MB. Valid data replaces the spectrum and limits in the calculator above. Check its carrier before interpreting jitter.</p>
+<label>CSV<input id="csv" type="file" accept=".csv,text/csv"></label><p id="file-status" role="status"></p></details>
+<details><summary>Edit the five limits in dBc/Hz</summary>
+<div class="controls"><label>100 Hz<input type="number" id="mask0" value="-72" min="-300" max="0" step="any" required></label><label>1000 Hz<input type="number" id="mask1" value="-95" min="-300" max="0" step="any" required></label><label>10000 Hz<input type="number" id="mask2" value="-117" min="-300" max="0" step="any" required></label><label>100000 Hz<input type="number" id="mask3" value="-137" min="-300" max="0" step="any" required></label><label>1000000 Hz<input type="number" id="mask4" value="-150" min="-300" max="0" step="any" required></label></div></details>
+</div>
+<p class="small" id="source-label"></p>
+<div role="alert" id="analysis-error"></div>
+<div id="analysis">
+<div class="stats" aria-live="polite"><div>RMS jitter<b id="rms"></b></div><div>Worst margin<b id="worst"></b></div></div>
+<strong id="verdict" role="status"></strong>
+<canvas class="chart" id="spectrum" role="img"></canvas>
+<div class="legend"><span>SSB output</span><span>Limits</span></div>
+<p class="small">Log offset axis. Open circles exceed the limit. Only exact samples at the five specified offsets are checked. Lines are visual guides. Sparse sampling can distort jitter.</p>
+<table><thead><tr><th>Offset</th><th>Output</th><th>Limit</th><th>Margin dB</th></tr></thead><tbody id="mask-table"></tbody></table>
+<div class="actions"><button type="button" id="download" class="secondary">Export comparison CSV</button></div>
+<h3>Share of phase variance</h3><div id="bands"></div>
+</div>
+<details><summary>Model assumptions</summary><p>Synthetic only. A 100 MHz reference is scaled to 10 GHz (+40 dB). H = 1/[1+(f/fc)²] weights its linear power and 1−H weights the oscillator. Source levels in dB are interpolated over log offset at 200 intervals per decade. Imported spectra bypass this model. All integrations use linear-power trapezoids on linear frequency, excluding discrete spurs. No loop peaking or additive noise is modeled.</p></details>
+<h3>Frequency budget & architecture</h3>
+<div class="controls" id="rf-settings">
+<label>Synchronization<select id="sync"><option value="yes">Required</option><option value="no">Optional</option></select></label>
+<label>Reference / MHz<input type="number" id="reference" value="100" min="1e-05" max="1000000000.0" step="any" ></label>
+<label>Allowed error / kHz<input type="number" id="tolerance" value="100" min="1e-05" max="1000000000.0" step="any" required></label>
+<label>Other errors / kHz<input type="number" id="reserved" value="40" min="0" max="1000000000.0" step="any" required></label>
+<label>Max |ΔT| / °C<input type="number" id="excursion" value="20" min="0" max="1000" step="any" required></label>
+<label>Power / dBm<input type="number" id="output-power" value="" min="-200" max="100" step="any" ></label>
+</div><p class="small">Use the maximum deviation from calibration temperature. The reference requirement below is independent of the synthetic spectrum.</p>
+<p id="architecture" role="status"></p>
+<details id="drift-box"><summary>Plot a temperature sweep against the allowed error</summary>
+<p class="small">One sweep at a fixed nominal frequency. Use signed error from nominal. Dashed lines show the allowed error above. Only measured points are checked. CSV header <code>temperature_C,error_kHz</code> · 1 MB · 2–20,000 samples</p>
+<label>CSV<input type="file" id="drift-file" accept=".csv,text/csv"></label><div id="drift-error" role="alert"></div>
+<div id="drift-view" hidden><p id="drift-result" role="status"></p>
+<canvas class="chart" role="img" id="drift-chart"></canvas>
+<details><summary>Measured samples</summary><p id="samples"></p></details></div></details>
+<details open><summary>Engineering request</summary>
+<textarea id="request-text" aria-label="Request summary" readonly rows="6"></textarea>
+<div class="actions"><button type="button" id="draft">Add to inquiry</button>
+<button type="button" class="secondary" id="copy-request">Copy summary</button><span role="status" id="copy-state"></span></div>
+<p class="small">Add the summary to your editable draft. Data stays in this browser until you choose to send an email.</p></details>
 </section>
 <section id="validation"><h2><span>04</span>Validation checklist and next steps<button type="button" class="copy-link" data-copy-link="validation" aria-label="Copy section link">#</button></h2>
 
@@ -199,5 +254,9 @@ sigma_t   = sigma_phi / (2 * pi * f0)                              [s]</div>
 </div>
 </div>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/lab.js" defer></script>
+<script src="/assets/spectrum.js" defer></script>
+<script src="/assets/analyzer.js" defer></script>
+<script src="/assets/drift.js" defer></script>
 </body>
 </html>
